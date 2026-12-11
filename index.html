@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pause2Play — Smart-Screen Time Management System</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Nunito"', 'sans-serif'],
+            display: ['"Nunito"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            backdrop: '#ECE6FA',
+            canvas: '#F7F5FB',
+            surface: '#FFFFFF',
+            primary: '#6B4CE6',
+            primaryDark: '#5739CF',
+            softLavender: '#EFEAFF',
+            mintPastel: '#E2F6EC',
+            mintAccent: '#109E62',
+            pinkPastel: '#FFE3EC',
+            pinkAccent: '#E5487B',
+            yellowPastel: '#FFF3D1',
+            yellowAccent: '#D98A16',
+            skyPastel: '#E3F0FF',
+            skyAccent: '#2E7CF6',
+            textPrimary: '#1E1B2E',
+            textMuted: '#6F6A85',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+      background-color: #ECE6FA;
+      color: #1E1B2E;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Clean internal phone scrollbar */
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(107, 76, 230, 0.22);
+      border-radius: 9999px;
+    }
+
+    /* Modern Smartphone Bezel (393px x 852px) */
+    .phone-bezel {
+      width: 393px;
+      height: 852px;
+      max-width: 100%;
+      background-color: #F7F5FB;
+      border-radius: 48px;
+      box-shadow:
+        0 32px 80px rgba(45, 31, 99, 0.22),
+        0 0 0 11px #FFFFFF,
+        0 0 0 13px rgba(107, 76, 230, 0.16);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 430px) {
+      body {
+        padding: 0;
+      }
+      .phone-bezel {
+        width: 100vw;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Smooth micro-animations */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes popScale {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes slideUpSheet {
+      0% { transform: translateY(100%); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes ringPulse {
+      0% { transform: scale(0.96); opacity: 0.7; }
+      75% { transform: scale(1.07); opacity: 0; }
+      100% { transform: scale(1.07); opacity: 0; }
+    }
+    .animate-float {
+      animation: floatBob 3.6s ease-in-out infinite;
+    }
+    .animate-pop {
+      animation: popScale 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-sheet {
+      animation: slideUpSheet 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .timer-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 3px solid #6B4CE6;
+      animation: ringPulse 2s infinite;
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- ========================================================= -->
+  <!-- CENTERED SMARTPHONE PROTOTYPE FRAME (393px x 852px)       -->
+  <!-- ========================================================= -->
+  <main id="phone-bezel" class="phone-bezel">
+
+    <!-- Top Smartphone Status Bar & Camera Island -->
+    <header class="h-12 px-7 pt-2 flex items-center justify-between text-xs font-extrabold text-textPrimary shrink-0 z-30 bg-transparent">
+      <span>9:41</span>
+      <!-- Camera Dynamic Island -->
+      <div class="w-24 h-6 bg-[#181524] rounded-full flex items-center justify-end px-2.5 shadow-inner">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#2B2640] border border-indigo-400/30"></span>
+      </div>
+      <!-- Signal, Wifi & Battery Icons -->
+      <div class="flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="2" y="14" width="3" height="6" rx="1"/>
+          <rect x="7" y="11" width="3" height="9" rx="1"/>
+          <rect x="12" y="7" width="3" height="13" rx="1"/>
+          <rect x="17" y="3" width="3" height="17" rx="1"/>
+        </svg>
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/>
+        </svg>
+        <div class="w-5 h-2.5 border border-textPrimary rounded-[3px] p-[1px] flex items-center">
+          <div class="w-full h-full bg-textPrimary rounded-[1.5px]"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- In-Phone Floating Toast Notification Banner -->
+    <div id="in-phone-toast" class="hidden absolute top-13 left-4 right-4 z-50 bg-textPrimary text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-pop">
+      <span id="toast-emoji" class="text-base shrink-0">✨</span>
+      <span id="toast-text" class="flex-1 leading-snug">Notification</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 1. ONBOARDING WALKTHROUGH (3 SLIDES)                      -->
+    <!-- ========================================================= -->
+    <section id="view-onboarding" class="flex-1 flex flex-col justify-between px-6 pt-2 pb-8 bg-canvas overflow-hidden">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-softLavender text-primary text-xs font-extrabold tracking-tight">Pause2Play</span>
+        <button onclick="showView('login')" class="text-xs font-bold text-textMuted hover:text-primary px-2 py-1 transition">
+          Skip to Login
+        </button>
+      </div>
+
+      <!-- Slides Container -->
+      <div class="flex-1 flex flex-col items-center justify-center text-center my-2">
+
+        <!-- SLIDE 1: Geometric Pastel Buddies -->
+        <div data-onboard-slide="0" class="onboard-slide w-full flex flex-col items-center animate-pop">
+          <div class="w-72 h-64 rounded-[32px] bg-softLavender/80 flex items-center justify-center p-4 mb-6 shadow-2xs">
+            <svg viewBox="0 0 280 230" class="w-full h-full animate-float">
+              <!-- Yellow Star Character -->
+              <g transform="translate(62, 76)">
+                <polygon points="0,-36 10,-13 35,-11 16,6 22,31 0,18 -22,31 -16,6 -35,-11 -10,-13" fill="#FFD452"/>
+                <circle cx="-7" cy="-2" r="2.6" fill="#1E1B2E"/>
+                <circle cx="7" cy="-2" r="2.6" fill="#1E1B2E"/>
+                <path d="M-5 5 Q0 10 5 5" stroke="#1E1B2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <circle cx="-11" cy="3" r="3" fill="#FF9EBB" opacity="0.75"/>
+                <circle cx="11" cy="3" r="3" fill="#FF9EBB" opacity="0.75"/>
+              </g>
+              <!-- Pink Heart Character -->
+              <g transform="translate(152, 68)">
+                <path d="M0 28 C-34 4, -40 -24, -17 -33 C-4 -37, 0 -22, 0 -22 C0 -22, 4 -37, 17 -33 C40 -24, 34 4, 0 28 Z" fill="#FF94B8"/>
+                <circle cx="-9" cy="-10" r="2.6" fill="#1E1B2E"/>
+                <path d="M5 -10 Q9 -14 13 -10" stroke="#1E1B2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <path d="M-4 -1 Q0 4 4 -1" stroke="#1E1B2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- Purple Circle Character -->
+              <g transform="translate(222, 118)">
+                <circle cx="0" cy="0" r="30" fill="#9D85F6"/>
+                <path d="M-11 -4 Q-7 -9 -3 -4" stroke="#1E1B2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <path d="M3 -4 Q7 -9 11 -4" stroke="#1E1B2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <path d="M-5 5 Q0 11 5 5" stroke="#1E1B2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- Mint Triangle Character -->
+              <g transform="translate(86, 168)">
+                <path d="M0 -30 L32 24 Q34 29 27 29 L-27 29 Q-34 29 -32 24 Z" fill="#6ED9AD"/>
+                <circle cx="-7" cy="4" r="2.5" fill="#1E1B2E"/>
+                <circle cx="7" cy="4" r="2.5" fill="#1E1B2E"/>
+                <path d="M-4 11 Q0 16 4 11" stroke="#1E1B2E" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- Sky Blue Rounded Square Character -->
+              <g transform="translate(166, 164)">
+                <rect x="-28" y="-26" width="56" height="52" rx="18" fill="#7AB6FF"/>
+                <circle cx="-8" cy="-3" r="2.5" fill="#1E1B2E"/>
+                <circle cx="8" cy="-3" r="2.5" fill="#1E1B2E"/>
+                <path d="M-5 5 Q0 10 5 5" stroke="#1E1B2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <circle cx="-13" cy="2" r="3" fill="#FFE3EC" opacity="0.8"/>
+                <circle cx="13" cy="2" r="3" fill="#FFE3EC" opacity="0.8"/>
+              </g>
+            </svg>
+          </div>
+          <h1 class="font-display text-3xl font-black text-textPrimary tracking-tight mb-2">Pause2Play</h1>
+          <p class="text-sm text-textMuted font-semibold max-w-[260px] leading-relaxed">
+            Small pauses, healthier digital habits.
+          </p>
+        </div>
+
+        <!-- SLIDE 2: Happy Pastel Purple Cloud inside Soft Pink Blob -->
+        <div data-onboard-slide="1" class="onboard-slide hidden w-full flex flex-col items-center animate-pop">
+          <div class="w-72 h-64 rounded-[32px] bg-pinkPastel/70 flex items-center justify-center p-4 mb-6 shadow-2xs">
+            <svg viewBox="0 0 240 210" class="w-60 h-52 animate-float">
+              <!-- Organic Soft Pink Blob Backdrop -->
+              <path d="M55 48 C90 22, 165 24, 195 62 C222 96, 212 158, 172 178 C130 198, 62 192, 38 152 C16 114, 22 72, 55 48 Z" fill="#FFC7DC" opacity="0.75"/>
+              <!-- Sparkle Lines -->
+              <line x1="172" y1="38" x2="186" y2="24" stroke="#6B4CE6" stroke-width="4" stroke-linecap="round"/>
+              <line x1="184" y1="54" x2="202" y2="46" stroke="#6B4CE6" stroke-width="4" stroke-linecap="round"/>
+              <!-- Happy Purple Cloud Mascot -->
+              <path d="M68 144 H172 C192 144 206 129 206 111 C206 95 194 81 178 79 C174 55 153 37 128 37 C105 37 86 52 80 73 C60 75 44 91 44 111 C44 129 55 144 68 144 Z" fill="#9D85F6"/>
+              <path d="M98 96 Q104 89 110 96" stroke="#1E1B2E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M134 96 Q140 89 146 96" stroke="#1E1B2E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M114 108 Q122 117 130 108" stroke="#1E1B2E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <circle cx="91" cy="105" r="5" fill="#FFE3EC" opacity="0.85"/>
+              <circle cx="153" cy="105" r="5" fill="#FFE3EC" opacity="0.85"/>
+            </svg>
+          </div>
+          <h2 class="font-display text-2xl font-black text-textPrimary leading-tight mb-2">Smart Screen-Time Boundaries</h2>
+          <p class="text-sm text-textMuted font-medium max-w-[275px] leading-relaxed">
+            Set daily usage limits on distracting apps and get gentle reminders before hitting your limit.
+          </p>
+        </div>
+
+        <!-- SLIDE 3: Smiling Golden Sun inside Soft Sky-Blue Blob -->
+        <div data-onboard-slide="2" class="onboard-slide hidden w-full flex flex-col items-center animate-pop">
+          <div class="w-72 h-64 rounded-[32px] bg-skyPastel/80 flex items-center justify-center p-4 mb-6 shadow-2xs">
+            <svg viewBox="0 0 240 210" class="w-60 h-52 animate-float">
+              <!-- Organic Sky-Blue Blob Backdrop -->
+              <path d="M62 40 C106 18, 174 30, 198 72 C220 112, 204 166, 160 184 C116 202, 54 186, 36 144 C18 102, 24 60, 62 40 Z" fill="#C7E0FF" opacity="0.8"/>
+              <!-- Sunbeams -->
+              <line x1="166" y1="36" x2="181" y2="21" stroke="#F5B82E" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="181" y1="54" x2="201" y2="45" stroke="#F5B82E" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="186" y1="76" x2="206" y2="76" stroke="#F5B82E" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Smiling Golden Sun Mascot -->
+              <circle cx="120" cy="106" r="56" fill="#FFD147"/>
+              <circle cx="120" cy="106" r="46" fill="#FFE078"/>
+              <circle cx="103" cy="99" r="4.5" fill="#1E1B2E"/>
+              <circle cx="137" cy="99" r="4.5" fill="#1E1B2E"/>
+              <circle cx="101.5" cy="97.5" r="1.5" fill="#FFFFFF"/>
+              <circle cx="135.5" cy="97.5" r="1.5" fill="#FFFFFF"/>
+              <path d="M111 111 Q120 121 129 111" stroke="#1E1B2E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <circle cx="94" cy="109" r="6" fill="#FF9EBB" opacity="0.75"/>
+              <circle cx="146" cy="109" r="6" fill="#FF9EBB" opacity="0.75"/>
+            </svg>
+          </div>
+          <h2 class="font-display text-2xl font-black text-textPrimary leading-tight mb-2">Real-World Physical Breaks</h2>
+          <p class="text-sm text-textMuted font-medium max-w-[275px] leading-relaxed">
+            Swap endless scrolling for quick stretches, hydration, and campus walks to earn XP &amp; streaks.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pagination Dots & Action Buttons -->
+      <div class="flex flex-col items-center gap-4">
+        <div id="onboard-dots" class="flex items-center gap-2">
+          <button onclick="setOnboardSlide(0)" class="w-6 h-2 rounded-full bg-primary transition-all"></button>
+          <button onclick="setOnboardSlide(1)" class="w-2 h-2 rounded-full bg-textMuted/30 transition-all"></button>
+          <button onclick="setOnboardSlide(2)" class="w-2 h-2 rounded-full bg-textMuted/30 transition-all"></button>
+        </div>
+
+        <!-- Slide 1 & 2 Primary CTA -->
+        <button id="onboard-primary-cta" onclick="advanceOnboardSlide()" class="w-full py-3.5 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow-lg shadow-primary/30 transition active:scale-[0.98]">
+          Get Started
+        </button>
+
+        <!-- Slide 3 Dual CTAs -->
+        <div id="onboard-final-ctas" class="hidden w-full space-y-2.5">
+          <button onclick="showView('register')" class="w-full py-3.5 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow-lg shadow-primary/30 transition active:scale-[0.98]">
+            Create Account
+          </button>
+          <button onclick="showView('login')" class="w-full py-3 rounded-full bg-white text-primary font-extrabold text-xs border border-softLavender hover:bg-softLavender/50 transition">
+            I Already Have an Account
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2A. LOGIN SCREEN                                          -->
+    <!-- ========================================================= -->
+    <section id="view-login" class="hidden flex-1 flex flex-col justify-between px-6 pt-3 pb-8 bg-canvas overflow-y-auto phone-scroll">
+      <div>
+        <button onclick="showView('onboarding')" class="w-9 h-9 rounded-full bg-white shadow-2xs flex items-center justify-center text-textPrimary font-bold mb-5">
+          ←
+        </button>
+
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-12 h-12 rounded-2xl bg-pinkPastel flex items-center justify-center shadow-2xs">
+            <svg viewBox="0 0 60 54" class="w-9 h-8">
+              <path d="M30 48 C8 32, 3 12, 18 6 C26 3, 30 12, 30 12 C30 12, 34 3, 42 6 C57 12, 52 32, 30 48 Z" fill="#FF85B3"/>
+              <circle cx="23" cy="21" r="2.2" fill="#1E1B2E"/>
+              <circle cx="37" cy="21" r="2.2" fill="#1E1B2E"/>
+              <path d="M26 27 Q30 31 34 27" stroke="#1E1B2E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display text-2xl font-black text-textPrimary">Welcome Back</h1>
+            <p class="text-xs text-textMuted font-semibold">Sign in to manage your screen-time balance</p>
+          </div>
+        </div>
+
+        <form onsubmit="submitLogin(event)" class="mt-6 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1.5">University Email</label>
+            <input id="login-email-input" type="email" required placeholder="husna@student.iium.edu.my"
+              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1.5">Password</label>
+            <input id="login-pass-input" type="password" required placeholder="••••••••"
+              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow-lg shadow-primary/30 transition active:scale-[0.98]">
+            Sign In
+          </button>
+        </form>
+
+        <!-- Clean Quick Fill Demo Student Button inside Form -->
+        <div class="mt-4">
+          <button type="button" onclick="quickFillDemoStudent()" class="w-full py-3 rounded-full bg-mintPastel hover:brightness-97 text-mintAccent font-extrabold text-xs border border-emerald-200 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+            <span>⚡</span> Quick Fill Demo Student (Husna)
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-textMuted font-semibold mt-6">
+        Don’t have an account yet?
+        <button onclick="showView('register')" class="text-primary font-extrabold hover:underline ml-1">Create an Account</button>
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2B. REGISTER SCREEN                                       -->
+    <!-- ========================================================= -->
+    <section id="view-register" class="hidden flex-1 flex flex-col justify-between px-6 pt-3 pb-8 bg-canvas overflow-y-auto phone-scroll">
+      <div>
+        <button onclick="showView('login')" class="w-9 h-9 rounded-full bg-white shadow-2xs flex items-center justify-center text-textPrimary font-bold mb-4">
+          ←
+        </button>
+
+        <h1 class="font-display text-2xl font-black text-textPrimary">Create Account</h1>
+        <p class="text-xs text-textMuted font-semibold mt-0.5 mb-5">Join Pause2Play to build active screen habits.</p>
+
+        <form onsubmit="submitRegister(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1">Full Name</label>
+            <input id="reg-name-input" type="text" required placeholder="Husna Humaira"
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1">University Email</label>
+            <input id="reg-email-input" type="email" required placeholder="husna@student.iium.edu.my"
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1">Password</label>
+            <input id="reg-pass-input" type="password" required placeholder="Create a password"
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
+          </div>
+
+          <!-- Age Group Pill Selector -->
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1.5">Age Group</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectAgePill('18–21', this)" class="age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 transition">
+                18–21
+              </button>
+              <button type="button" onclick="selectAgePill('22–25', this)" class="age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-primary text-white shadow-sm transition">
+                22–25
+              </button>
+              <button type="button" onclick="selectAgePill('26+', this)" class="age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 transition">
+                26+
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 mt-2 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow-lg shadow-primary/30 transition active:scale-[0.98]">
+            Continue to Goal Setup
+          </button>
+        </form>
+      </div>
+
+      <p class="text-center text-xs text-textMuted font-semibold mt-4">
+        Already registered?
+        <button onclick="showView('login')" class="text-primary font-extrabold hover:underline ml-1">Sign In</button>
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2C. GOAL SETUP SCREEN                                     -->
+    <!-- ========================================================= -->
+    <section id="view-goals" class="hidden flex-1 flex flex-col justify-between px-5 pt-2 pb-7 bg-canvas overflow-y-auto phone-scroll">
+      <div>
+        <div class="text-center mb-3">
+          <span class="px-3 py-1 rounded-full bg-softLavender text-primary text-[11px] font-extrabold">Step 2 of 2</span>
+          <h1 class="font-display text-xl font-black text-textPrimary mt-1.5">Personalize Your Goals</h1>
+          <p class="text-xs text-textMuted font-semibold">Tailor your screen-time limits &amp; physical breaks.</p>
+        </div>
+
+        <!-- Primary Wellness Goal Cards -->
+        <div class="mb-3.5">
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider text-textMuted mb-1.5">Primary Wellness Goal</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="selectWellnessGoal(this, 'Move More & Stay Active')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-primary text-left shadow-2xs transition">
+              <div class="text-lg mb-1">🏃‍♀️</div>
+              <div class="text-xs font-extrabold text-textPrimary leading-tight">Move More &amp; Stay Active</div>
+            </button>
+            <button type="button" onclick="selectWellnessGoal(this, 'Reduce Social Media Scrolling')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-transparent text-left shadow-2xs transition">
+              <div class="text-lg mb-1">📵</div>
+              <div class="text-xs font-extrabold text-textPrimary leading-tight">Reduce Social Media Scrolling</div>
+            </button>
+            <button type="button" onclick="selectWellnessGoal(this, 'Improve Study Focus')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-transparent text-left shadow-2xs transition">
+              <div class="text-lg mb-1">📚</div>
+              <div class="text-xs font-extrabold text-textPrimary leading-tight">Improve Study Focus</div>
+            </button>
+            <button type="button" onclick="selectWellnessGoal(this, 'Better Posture & Hydration')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-transparent text-left shadow-2xs transition">
+              <div class="text-lg mb-1">💧</div>
+              <div class="text-xs font-extrabold text-textPrimary leading-tight">Better Posture &amp; Hydration</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Preferred Offline Challenges Chips -->
+        <div class="mb-3.5">
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider text-textMuted mb-1.5">Preferred Offline Challenges</label>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="toggleChallengeChip(this, 'Stretching')" class="chal-chip px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-primary text-white transition">🧘 Stretching</button>
+            <button type="button" onclick="toggleChallengeChip(this, 'Drinking Water')" class="chal-chip px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-primary text-white transition">💧 Drinking Water</button>
+            <button type="button" onclick="toggleChallengeChip(this, 'Building Walk')" class="chal-chip px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-white text-textPrimary border border-purple-100 transition">🏢 Building Walk</button>
+            <button type="button" onclick="toggleChallengeChip(this, 'Campus Walk')" class="chal-chip px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-primary text-white transition">🚶‍♀️ Campus Walk</button>
+            <button type="button" onclick="toggleChallengeChip(this, 'Short Exercise')" class="chal-chip px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-white text-textPrimary border border-purple-100 transition">💪 Short Exercise</button>
+            <button type="button" onclick="toggleChallengeChip(this, 'Outdoor Exploration')" class="chal-chip px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-white text-textPrimary border border-purple-100 transition">🌳 Outdoor Exploration</button>
+          </div>
+        </div>
+
+        <!-- Daily Screen-Time Allowance Slider (1h to 6h, default 3h 00m) -->
+        <div class="rounded-[22px] bg-white p-3.5 mb-3 shadow-2xs border border-purple-50">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold text-textPrimary">Daily Screen-Time Allowance</span>
+            <span id="goal-slider-label" class="px-2.5 py-0.5 rounded-full bg-softLavender text-primary text-xs font-extrabold">3h 00m</span>
+          </div>
+          <input id="goal-allowance-slider" type="range" min="60" max="360" step="30" value="180" oninput="updateGoalSlider(this.value)"
+            class="w-full accent-primary cursor-pointer" />
+          <div class="flex justify-between text-[10px] font-bold text-textMuted mt-0.5">
+            <span>1h</span>
+            <span>3h</span>
+            <span>6h</span>
+          </div>
+        </div>
+
+        <!-- Preferred Break Duration Pills -->
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider text-textMuted mb-1.5">Preferred Break Duration</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectBreakDurPill(5, this)" class="break-dur-pill py-2 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 transition">5 min</button>
+            <button type="button" onclick="selectBreakDurPill(10, this)" class="break-dur-pill py-2 rounded-full text-xs font-extrabold bg-primary text-white shadow-sm transition">10 min</button>
+            <button type="button" onclick="selectBreakDurPill(15, this)" class="break-dur-pill py-2 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 transition">15 min</button>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="launchPause2Play()" class="w-full py-3.5 mt-4 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow-lg shadow-primary/30 transition active:scale-[0.98]">
+        Launch Pause2Play
+      </button>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MAIN APP SHELL (4-TAB PERSISTENT NAVIGATION)              -->
+    <!-- ========================================================= -->
+    <div id="main-app-view" class="hidden flex-1 flex flex-col overflow-hidden bg-canvas">
+
+      <!-- ======================================================= -->
+      <!-- TAB 1: HOME DASHBOARD                                   -->
+      <!-- ======================================================= -->
+      <section id="tab-home" class="main-tab flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-24 space-y-4">
+        <!-- Header -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="font-display text-xl font-black text-textPrimary">Hi, <span id="dash-greeting-name">Husna</span>! 👋</h1>
+            <p class="text-xs font-semibold text-textMuted">Friday, Dec 11, 2026</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openMoodCheckInFromHome()" class="px-3 py-2 rounded-full bg-yellowPastel text-yellowAccent text-xs font-extrabold shadow-2xs hover:brightness-97 transition">
+              😊 Mood
+            </button>
+            <button onclick="openNotifDrawer()" class="relative w-10 h-10 rounded-full bg-white shadow-2xs border border-purple-50 flex items-center justify-center text-textPrimary hover:bg-softLavender/50 transition">
+              <span class="text-base">🔔</span>
+              <span id="notif-unread-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-pinkAccent text-white text-[10px] font-extrabold flex items-center justify-center">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gamification & Encouragement Banner with Smiling Pink Heart Mascot -->
+        <div class="rounded-[26px] bg-pinkPastel p-4 flex items-center gap-3.5 shadow-2xs">
+          <div class="w-16 h-16 rounded-2xl bg-white/75 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 80 72" class="w-14 h-12 animate-float">
+              <path d="M40 64 C10 42, 4 16, 24 8 C35 4, 40 16, 40 16 C40 16, 45 4, 56 8 C76 16, 70 42, 40 64 Z" fill="#FF7CA8"/>
+              <circle cx="31" cy="28" r="2.7" fill="#1E1B2E"/>
+              <circle cx="49" cy="28" r="2.7" fill="#1E1B2E"/>
+              <path d="M35 35 Q40 40 45 35" stroke="#1E1B2E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle cx="25" cy="33" r="3.2" fill="#FFE3EC"/>
+              <circle cx="55" cy="33" r="3.2" fill="#FFE3EC"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center flex-wrap gap-1.5 mb-1">
+              <span id="dash-level-pill" class="px-2.5 py-0.5 rounded-full bg-white text-pinkAccent text-[10px] font-extrabold">Level 4</span>
+              <span id="dash-streak-pill" class="px-2.5 py-0.5 rounded-full bg-yellowPastel text-yellowAccent text-[10px] font-extrabold">🔥 6-Day Streak</span>
+            </div>
+            <p class="text-xs font-extrabold text-textPrimary leading-snug">
+              You’re doing great! Keep balancing screen time with movement.
+            </p>
+            <div class="mt-2">
+              <div class="flex justify-between text-[10px] font-extrabold text-textPrimary/80 mb-0.5">
+                <span>XP Progress</span>
+                <span id="dash-xp-text">420 / 500 XP</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/80 rounded-full overflow-hidden">
+                <div id="dash-xp-bar" class="h-full bg-pinkAccent rounded-full transition-all duration-500" style="width: 84%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Screen-Time Allowance Card -->
+        <div class="rounded-[26px] bg-white p-4 shadow-2xs border border-purple-50">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-primary">Daily Screen-Time Allowance</span>
+              <h2 id="dash-usage-headline" class="font-display text-lg font-black text-textPrimary">
+                2h 10m <span class="text-xs font-bold text-textMuted">of 3h 00m goal</span>
+              </h2>
+            </div>
+            <span id="dash-remaining-badge" class="px-3 py-1 rounded-full bg-mintPastel text-mintAccent text-xs font-extrabold">
+              50m left
+            </span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <!-- Circular SVG Progress Ring -->
+            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="#EFEAFF" stroke-width="10" fill="none" />
+                <circle id="dash-ring-arc" cx="50" cy="50" r="40" stroke="#6B4CE6" stroke-width="10" stroke-linecap="round" fill="none"
+                  stroke-dasharray="251.2" stroke-dashoffset="70" class="transition-all duration-500" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="dash-ring-percent" class="text-sm font-black text-textPrimary">72%</span>
+                <span class="text-[9px] font-extrabold text-textMuted uppercase">Used</span>
+              </div>
+            </div>
+
+            <div class="flex-1 space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="text-textMuted font-semibold">Monitored Apps</span>
+                <span id="dash-monitored-count" class="font-extrabold text-textPrimary">4 Active</span>
+              </div>
+              <div class="flex justify-between text-xs">
+                <span class="text-textMuted font-semibold">Breaks Today</span>
+                <span id="dash-breaks-today-count" class="font-extrabold text-mintAccent">2 Completed</span>
+              </div>
+              <button onclick="openBreakOverlay('YouTube')" class="w-full py-2 px-3 rounded-full bg-softLavender hover:bg-primary hover:text-white text-primary text-xs font-extrabold transition active:scale-[0.98]">
+                ⚡ Test Limit Alert
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monitored Apps & Remaining Allowance (Grouped by FYP Categories) -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="font-display text-base font-black text-textPrimary">Monitored Apps &amp; Remaining Allowance</h3>
+            <button onclick="switchMainTab('apps')" class="text-xs font-extrabold text-primary hover:underline">Manage</button>
+          </div>
+          <div id="dash-monitored-groups" class="space-y-3">
+            <!-- Rendered dynamically grouped by Social Media, Video Entertainment, Mobile Games -->
+          </div>
+        </div>
+
+        <!-- Completed Offline Challenges (Today) -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="font-display text-base font-black text-textPrimary">Completed Offline Challenges (Today)</h3>
+            <button onclick="openBreakOverlay('Distracting Apps')" class="px-3 py-1 rounded-full bg-primary text-white text-[11px] font-extrabold shadow-2xs hover:bg-primaryDark transition">
+              + Start Break
+            </button>
+          </div>
+          <div id="dash-completed-today-list" class="space-y-2.5">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 2: APPS & LIMITS                                    -->
+      <!-- ======================================================= -->
+      <section id="tab-apps" class="main-tab hidden flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-24 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="font-display text-xl font-black text-textPrimary">Apps &amp; Limits</h1>
+            <p class="text-xs font-semibold text-textMuted">Daily boundaries &amp; automatic break triggers</p>
+          </div>
+          <button onclick="openAddAppSheet()" class="px-3.5 py-2 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-sm transition">
+            + Add Restricted App
+          </button>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <button onclick="setAppsCategoryFilter('All', this)" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-primary text-white shrink-0">All</button>
+          <button onclick="setAppsCategoryFilter('Social Media', this)" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 shrink-0">Social Media</button>
+          <button onclick="setAppsCategoryFilter('Video Entertainment', this)" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 shrink-0">Video</button>
+          <button onclick="setAppsCategoryFilter('Mobile Games', this)" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 shrink-0">Games</button>
+        </div>
+
+        <!-- Detailed Restriction Cards -->
+        <div id="apps-detailed-list" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 3: CHALLENGES, MOOD CHECK-IN & HISTORY              -->
+      <!-- ======================================================= -->
+      <section id="tab-challenges" class="main-tab hidden flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-24 space-y-4">
+        <div>
+          <h1 class="font-display text-xl font-black text-textPrimary">Active Breaks &amp; Wellness</h1>
+          <p class="text-xs font-semibold text-textMuted">Real-world physical activities, mood &amp; streak logs</p>
+        </div>
+
+        <!-- Segmented Pill Switcher -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-white border border-purple-100 shadow-2xs">
+          <button onclick="switchChallengesSubView('offline', this)" class="chal-sub-pill py-2 rounded-full text-[11px] font-extrabold bg-primary text-white transition">
+            Offline Challenges
+          </button>
+          <button onclick="switchChallengesSubView('mood', this)" class="chal-sub-pill py-2 rounded-full text-[11px] font-extrabold text-textMuted transition">
+            Mood Check-In
+          </button>
+          <button onclick="switchChallengesSubView('history', this)" class="chal-sub-pill py-2 rounded-full text-[11px] font-extrabold text-textMuted transition">
+            History
+          </button>
+        </div>
+
+        <!-- SUB-VIEW A: OFFLINE CHALLENGES -->
+        <div id="subview-offline" class="space-y-3">
+          <!-- Duration Filter Pills -->
+          <div class="flex items-center gap-2">
+            <button onclick="setChallengeDurFilter('All', this)" class="dur-filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-primary text-white">All</button>
+            <button onclick="setChallengeDurFilter(5, this)" class="dur-filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100">5 min</button>
+            <button onclick="setChallengeDurFilter(10, this)" class="dur-filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100">10 min</button>
+            <button onclick="setChallengeDurFilter(15, this)" class="dur-filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100">15 min</button>
+          </div>
+
+          <div id="offline-challenges-cards" class="space-y-3">
+            <!-- 6 FYP Physical Activities rendered here -->
+          </div>
+        </div>
+
+        <!-- SUB-VIEW B: MOOD CHECK-IN -->
+        <div id="subview-mood" class="hidden space-y-4">
+          <div class="rounded-[26px] bg-white p-4 shadow-2xs border border-purple-50">
+            <h3 class="font-display text-base font-black text-textPrimary">How are you feeling right now?</h3>
+            <p class="text-xs font-semibold text-textMuted mt-0.5 mb-3.5">Tap an emotion to log your mood and unlock a tailored break.</p>
+
+            <!-- 3x3 Pastel Emotion Grid -->
+            <div id="mood-3x3-grid" class="grid grid-cols-3 gap-2.5">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Personalized Mood Recommendation Box -->
+            <div id="mood-rec-card" class="hidden mt-4 p-3.5 rounded-[22px] bg-softLavender space-y-2.5 animate-pop">
+              <div class="flex items-center gap-2">
+                <span id="mood-rec-emoji" class="text-xl">😊</span>
+                <p id="mood-rec-message" class="text-xs font-extrabold text-textPrimary leading-snug"></p>
+              </div>
+              <button id="mood-rec-start-btn" class="w-full py-2.5 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-sm transition">
+                Start Recommended Break
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW C: ACTIVITY HISTORY & DECEMBER 2026 CALENDAR -->
+        <div id="subview-history" class="hidden space-y-4">
+          <!-- Monthly Summary Stats -->
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="rounded-[22px] bg-mintPastel p-3">
+              <div id="hist-stat-completed" class="font-display text-lg font-black text-mintAccent">28</div>
+              <div class="text-[10px] font-extrabold text-textPrimary/80">Challenges</div>
+            </div>
+            <div class="rounded-[22px] bg-skyPastel p-3">
+              <div id="hist-stat-mins" class="font-display text-lg font-black text-skyAccent">245m</div>
+              <div class="text-[10px] font-extrabold text-textPrimary/80">Active Break</div>
+            </div>
+            <div class="rounded-[22px] bg-yellowPastel p-3">
+              <div id="hist-stat-streak" class="font-display text-lg font-black text-yellowAccent">6 Days</div>
+              <div class="text-[10px] font-extrabold text-textPrimary/80">Streak 🔥</div>
+            </div>
+          </div>
+
+          <!-- December 2026 Interactive Calendar -->
+          <div class="rounded-[26px] bg-white p-4 shadow-2xs border border-purple-50">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display text-sm font-black text-textPrimary">December 2026</span>
+              <span class="text-[11px] font-extrabold text-primary">● Active Streak Days</span>
+            </div>
+            <div class="grid grid-cols-7 text-center text-[10px] font-extrabold text-textMuted mb-2">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div id="dec-2026-calendar" class="grid grid-cols-7 gap-y-1.5 text-center text-xs font-extrabold">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Chronological History Feed -->
+          <div>
+            <h3 class="font-display text-sm font-black text-textPrimary mb-2">Completed Breaks Log</h3>
+            <div id="history-chronological-list" class="space-y-2.5">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 4: PROFILE TAB                                      -->
+      <!-- ======================================================= -->
+      <section id="tab-profile" class="main-tab hidden flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-24 space-y-4">
+        <!-- Student Avatar & Header -->
+        <div class="flex flex-col items-center text-center pt-1">
+          <div class="w-22 h-22 rounded-full bg-softLavender border-4 border-white shadow-md flex items-center justify-center text-4xl mb-2.5">
+            👩🏻‍🎓
+          </div>
+          <h1 id="prof-full-name" class="font-display text-xl font-black text-textPrimary">Husna Humaira</h1>
+          <p class="text-xs font-bold text-primary mt-0.5">BIT (EMT) • IIUM Student</p>
+          <span id="prof-age-badge" class="mt-1.5 px-3 py-0.5 rounded-full bg-white text-textMuted text-[11px] font-extrabold border border-purple-100">
+            Age Group: 18–25
+          </span>
+        </div>
+
+        <!-- Level 4 & XP Summary Card -->
+        <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50">
+          <div class="flex items-center justify-between mb-1.5">
+            <span id="prof-level-label" class="text-xs font-black text-textPrimary">Level 4 • Campus Mover</span>
+            <span id="prof-xp-label" class="text-xs font-extrabold text-primary">420 / 500 XP</span>
+          </div>
+          <div class="w-full h-2 bg-softLavender rounded-full overflow-hidden">
+            <div id="prof-xp-bar" class="h-full bg-primary rounded-full transition-all duration-500" style="width: 84%"></div>
+          </div>
+        </div>
+
+        <!-- Earned Achievement Badges Grid -->
+        <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50">
+          <h3 class="font-display text-sm font-black text-textPrimary mb-2.5">Earned Achievement Badges</h3>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="p-2 rounded-2xl bg-mintPastel">
+              <div class="text-xl">💧</div>
+              <div class="text-[10px] font-extrabold text-mintAccent leading-tight mt-1">Hydration Hero</div>
+            </div>
+            <div class="p-2 rounded-2xl bg-yellowPastel">
+              <div class="text-xl">🌅</div>
+              <div class="text-[10px] font-extrabold text-yellowAccent leading-tight mt-1">Early Mover</div>
+            </div>
+            <div class="p-2 rounded-2xl bg-pinkPastel">
+              <div class="text-xl">🔥</div>
+              <div class="text-[10px] font-extrabold text-pinkAccent leading-tight mt-1">5-Day Streak</div>
+            </div>
+            <div class="p-2 rounded-2xl bg-skyPastel">
+              <div class="text-xl">🛡️</div>
+              <div class="text-[10px] font-extrabold text-skyAccent leading-tight mt-1">Focus Keeper</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editable Daily Screen-Time Goal & Preferred Challenge Duration Controls -->
+        <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50 space-y-3.5">
+          <h3 class="font-display text-sm font-black text-textPrimary">Screen-Time &amp; Break Controls</h3>
+
+          <div>
+            <div class="flex justify-between text-xs font-extrabold mb-1">
+              <span class="text-textMuted">Daily Screen-Time Goal</span>
+              <span id="prof-goal-display" class="text-primary">3h 00m</span>
+            </div>
+            <input id="prof-goal-slider" type="range" min="60" max="360" step="30" value="180" oninput="updateProfileGoalSlider(this.value)"
+              class="w-full accent-primary cursor-pointer" />
+          </div>
+
+          <div>
+            <span class="block text-xs font-extrabold text-textMuted mb-1.5">Preferred Challenge Duration</span>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="updateProfileBreakDur(5)" id="prof-dur-5" class="py-2 rounded-full text-xs font-extrabold bg-canvas text-textMuted">5 min</button>
+              <button type="button" onclick="updateProfileBreakDur(10)" id="prof-dur-10" class="py-2 rounded-full text-xs font-extrabold bg-primary text-white">10 min</button>
+              <button type="button" onclick="updateProfileBreakDur(15)" id="prof-dur-15" class="py-2 rounded-full text-xs font-extrabold bg-canvas text-textMuted">15 min</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Preferences Toggles -->
+        <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50 space-y-2.5">
+          <h3 class="font-display text-sm font-black text-textPrimary">Activity Preferences</h3>
+          <div id="prof-activity-toggles" class="space-y-2 text-xs">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Log Out Button -->
+        <button onclick="logoutUser()" class="w-full py-3.5 rounded-full bg-pinkPastel hover:brightness-97 text-pinkAccent font-extrabold text-sm transition">
+          Log Out
+        </button>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- PERSISTENT 4-TAB BOTTOM NAVIGATION BAR                  -->
+      <!-- ======================================================= -->
+      <nav class="absolute bottom-0 left-0 right-0 h-20 bg-white/95 backdrop-blur-md border-t border-purple-100 px-3 pb-3 pt-1.5 flex items-center justify-around z-20">
+        <button onclick="switchMainTab('home')" data-nav="home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-primary font-extrabold w-18">
+          <span class="text-lg leading-none">🏠</span>
+          <span class="text-[11px]">Home</span>
+        </button>
+        <button onclick="switchMainTab('apps')" data-nav="apps" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-textMuted font-bold w-18">
+          <span class="text-lg leading-none">⏳</span>
+          <span class="text-[11px]">Apps</span>
+        </button>
+        <button onclick="switchMainTab('challenges')" data-nav="challenges" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-textMuted font-bold w-18">
+          <span class="text-lg leading-none">🏃</span>
+          <span class="text-[11px]">Challenges</span>
+        </button>
+        <button onclick="switchMainTab('profile')" data-nav="profile" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-textMuted font-bold w-18">
+          <span class="text-lg leading-none">👤</span>
+          <span class="text-[11px]">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FULL-SCREEN BREAK RESTRICTION OVERLAY (INSIDE PHONE)      -->
+    <!-- ========================================================= -->
+    <div id="break-restriction-overlay" class="hidden absolute inset-0 z-40 bg-canvas flex flex-col justify-between px-5 pt-12 pb-7 overflow-y-auto phone-scroll animate-pop">
+      <!-- Red/Coral Lock Shield Badge -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-3 py-1 rounded-full bg-pinkPastel text-pinkAccent text-[11px] font-extrabold flex items-center gap-1.5">
+            <span>🛡️</span> App Restriction Active
+          </span>
+          <button onclick="closeBreakOverlay()" class="text-xs font-bold text-textMuted hover:text-textPrimary px-2 py-1">Close</button>
+        </div>
+
+        <!-- Blocked App Notice Card -->
+        <div class="rounded-[26px] bg-white p-4 text-center shadow-2xs border border-rose-100 mb-3.5">
+          <div class="w-14 h-14 mx-auto mb-2 rounded-2xl bg-pinkPastel text-pinkAccent flex items-center justify-center text-2xl shadow-2xs">
+            🔒
+          </div>
+          <h2 id="overlay-blocked-headline" class="font-display text-lg font-black text-textPrimary">YouTube Limit Reached • 60m / 60m</h2>
+          <p class="text-xs text-textMuted font-semibold mt-1 leading-relaxed">
+            Time to pause scrolling! Complete the physical break below to earn XP and unlock a 15-minute mindful allowance.
+          </p>
+        </div>
+
+        <!-- Recommended Physical Challenge Card with Shuffle -->
+        <div id="overlay-challenge-card" class="rounded-[24px] bg-mintPastel p-4 mb-3.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span id="overlay-chal-meta" class="px-2.5 py-0.5 rounded-full bg-white text-mintAccent text-[10px] font-extrabold">
+              5 min • +30 XP
+            </span>
+            <button onclick="shuffleOverlayChallenge()" class="px-2.5 py-1 rounded-full bg-white/85 hover:bg-white text-textPrimary text-[11px] font-extrabold transition">
+              🔀 Shuffle Activity
+            </button>
+          </div>
+          <h3 id="overlay-chal-title" class="font-display text-base font-black text-textPrimary">Hydration &amp; Posture Reset</h3>
+          <p id="overlay-chal-desc" class="text-xs font-semibold text-textPrimary/80 mt-0.5 leading-snug">
+            Drink a full glass of water and perform shoulder &amp; neck rolls away from your desk.
+          </p>
+        </div>
+
+        <!-- Interactive Live Circular Countdown Timer -->
+        <div class="rounded-[24px] bg-white p-4 text-center shadow-2xs border border-purple-50">
+          <div class="relative w-32 h-32 mx-auto mb-3 flex items-center justify-center timer-pulse">
+            <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" stroke="#EFEAFF" stroke-width="9" fill="#FFFFFF" />
+              <circle id="overlay-timer-ring" cx="60" cy="60" r="52" stroke="#6B4CE6" stroke-width="9" stroke-linecap="round" fill="none"
+                stroke-dasharray="326.7" stroke-dashoffset="0" class="transition-all duration-500" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="overlay-timer-clock" class="font-display text-2xl font-black text-textPrimary">05:00</span>
+              <span id="overlay-timer-state" class="text-[10px] font-extrabold text-primary">Ready</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="overlay-start-pause-btn" onclick="toggleOverlayCountdown()" class="py-2.5 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-sm transition">
+              ▶ Start Break Timer
+            </button>
+            <button onclick="completeOverlayBreakNow()" class="py-2.5 rounded-full bg-mintPastel hover:brightness-96 text-mintAccent text-xs font-extrabold transition">
+              ✅ Complete Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Mindful Check Option -->
+      <div class="mt-3 text-center">
+        <button onclick="grantMindfulFiveMinutes()" class="text-xs font-bold text-textMuted hover:text-primary underline">
+          Need 5 More Minutes? (Mindful Check)
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- IN-PHONE SLIDE-OVER DRAWER: NOTIFICATION CENTER           -->
+    <!-- ========================================================= -->
+    <div id="notif-drawer-backdrop" class="hidden absolute inset-0 z-50 bg-textPrimary/40 backdrop-blur-xs flex flex-col justify-end">
+      <div class="bg-canvas rounded-t-[32px] p-5 max-h-[75%] flex flex-col shadow-2xl animate-sheet">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-base font-black text-textPrimary">Notifications &amp; Alerts</h3>
+          <button onclick="closeNotifDrawer()" class="w-8 h-8 rounded-full bg-white text-textPrimary font-extrabold text-xs shadow-2xs">✕</button>
+        </div>
+        <div id="notif-drawer-items" class="flex-1 overflow-y-auto phone-scroll space-y-2.5 pr-1">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- IN-PHONE BOTTOM-SHEET MODAL: ADD RESTRICTED APP           -->
+    <!-- ========================================================= -->
+    <div id="add-app-sheet-backdrop" class="hidden absolute inset-0 z-50 bg-textPrimary/40 backdrop-blur-xs flex flex-col justify-end">
+      <div class="bg-white rounded-t-[32px] p-5 shadow-2xl animate-sheet">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-base font-black text-textPrimary">Add Restricted App</h3>
+          <button onclick="closeAddAppSheet()" class="w-8 h-8 rounded-full bg-canvas text-textPrimary font-extrabold text-xs">✕</button>
+        </div>
+        <form onsubmit="submitNewRestrictedApp(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1">App Name</label>
+            <input id="new-restricted-name" type="text" required placeholder="e.g. X (Twitter), Netflix, Reddit, PUBG Mobile"
+              class="w-full px-4 py-3 rounded-2xl bg-canvas border border-purple-100 text-xs font-bold text-textPrimary focus:outline-none focus:border-primary" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-textPrimary mb-1">Category</label>
+              <select id="new-restricted-cat" class="w-full px-3 py-3 rounded-2xl bg-canvas border border-purple-100 text-xs font-bold text-textPrimary">
+                <option value="Social Media">Social Media</option>
+                <option value="Video Entertainment">Video Entertainment</option>
+                <option value="Mobile Games">Mobile Games</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textPrimary mb-1">Daily Limit (mins)</label>
+              <input id="new-restricted-limit" type="number" min="15" max="180" step="15" value="45" required
+                class="w-full px-3 py-3 rounded-2xl bg-canvas border border-purple-100 text-xs font-bold text-textPrimary" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-md">
+            Save Restricted App
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE APPLICATION LOGIC                             -->
+  <!-- ========================================================= -->
+  <script>
+    const state = {
+      onboardIndex: 0,
+      user: {
+        fullName: 'Husna Humaira',
+        firstName: 'Husna',
+        email: 'husna@student.iium.edu.my',
+        ageGroup: '18–25',
+        wellnessGoal: 'Move More & Stay Active',
+        preferredChallenges: ['Stretching', 'Drinking Water', 'Campus Walk'],
+        dailyAllowanceMins: 180, // 3h 00m
+        preferredBreakDur: 10,
+        xp: 420,
+        level: 4,
+        streak: 6,
+        totalBreaksCompleted: 28,
+        totalBreakMinutes: 245,
+      },
+      apps: [
+        { id: 'tiktok', name: 'TikTok', category: 'Social Media', icon: '🎵', pillBg: 'bg-pinkPastel', usedMins: 48, limitMins: 60, active: true },
+        { id: 'instagram', name: 'Instagram', category: 'Social Media', icon: '📸', pillBg: 'bg-softLavender', usedMins: 35, limitMins: 60, active: true },
+        { id: 'youtube', name: 'YouTube', category: 'Video Entertainment', icon: '▶️', pillBg: 'bg-yellowPastel', usedMins: 52, limitMins: 60, active: true },
+        { id: 'mlbb', name: 'Mobile Legends', category: 'Mobile Games', icon: '🎮', pillBg: 'bg-skyPastel', usedMins: 30, limitMins: 45, active: true },
+      ],
+      completedToday: [
+        { id: 'ct1', title: 'Morning Hydration & Stretch', duration: 5, time: '09:30 AM', xp: 30, icon: '💧', bg: 'bg-mintPastel' },
+        { id: 'ct2', title: 'Post-Lecture Corridor Walk', duration: 10, time: '01:15 PM', xp: 50, icon: '🚶‍♀️', bg: 'bg-skyPastel' },
+      ],
+      offlineChallenges: [
+        {
+          id: 'oc1',
+          title: 'Hydration & Posture Reset',
+          duration: 5,
+          xp: 30,
+          tag: 'Hydration & Stretch',
+          bg: 'bg-mintPastel',
+          accent: 'text-mintAccent',
+          icon: '💧',
+          desc: 'Drink a full glass of water and perform slow neck & shoulder rolls away from your desk.',
+          steps: ['Stand up and walk to refill your water bottle.', 'Drink 250ml of water slowly.', 'Perform 10 backward shoulder rolls and gentle neck stretches.']
+        },
+        {
+          id: 'oc2',
+          title: 'Corridor / Building Walk',
+          duration: 5,
+          xp: 35,
+          tag: 'Light Movement',
+          bg: 'bg-skyPastel',
+          accent: 'text-skyAccent',
+          icon: '🏢',
+          desc: 'Step outside your study room and take a brisk walk along the hallway or stairs.',
+          steps: ['Leave your phone on your desk.', 'Walk briskly along the corridor or climb one flight of stairs.', 'Take 5 deep breaths before sitting back down.']
+        },
+        {
+          id: 'oc3',
+          title: 'Desk & Full-Body Stretch',
+          duration: 10,
+          xp: 50,
+          tag: 'Flexibility',
+          bg: 'bg-yellowPastel',
+          accent: 'text-yellowAccent',
+          icon: '🧘',
+          desc: 'Loosen tight back, hip, and wrist muscles after long laptop or smartphone sessions.',
+          steps: ['Reach arms overhead and hold for 20 seconds.', 'Do a seated or standing spinal twist on both sides.', 'Stretch wrists and calves for 30 seconds each.']
+        },
+        {
+          id: 'oc4',
+          title: 'Campus Walk',
+          duration: 10,
+          xp: 55,
+          tag: 'Outdoor Movement',
+          bg: 'bg-pinkPastel',
+          accent: 'text-pinkAccent',
+          icon: '🚶‍♀️',
+          desc: 'Take an energizing outdoor loop around your hostel or faculty courtyard.',
+          steps: ['Step outside into fresh air.', 'Walk at a steady pace for 10 minutes.', 'Notice your surroundings without checking notifications.']
+        },
+        {
+          id: 'oc5',
+          title: 'Short Cardio & Core Routine',
+          duration: 15,
+          xp: 75,
+          tag: 'Active Exercise',
+          bg: 'bg-softLavender',
+          accent: 'text-primary',
+          icon: '💪',
+          desc: 'Boost blood circulation with jumping jacks, bodyweight squats, and plank holds.',
+          steps: ['45 seconds of jumping jacks.', '15 bodyweight squats + 10 lunges.', '30-second plank hold — repeat 3 rounds.']
+        },
+        {
+          id: 'oc6',
+          title: 'Outdoor Nature Exploration',
+          duration: 15,
+          xp: 80,
+          tag: 'Outdoor Exploration',
+          bg: 'bg-mintPastel',
+          accent: 'text-mintAccent',
+          icon: '🌳',
+          desc: 'Walk toward a green park or lakeside spot on campus to refresh your eyes and mind.',
+          steps: ['Head toward the nearest trees, garden, or lakeside path.', 'Walk unplugged for 15 minutes.', 'Look at distant greenery to relax eye strain.']
+        }
+      ],
+      moods: [
+        { name: 'Happy', emoji: '😄', bg: 'bg-yellowPastel', challengeId: 'oc4', text: 'Channel your upbeat mood into a 10-min Campus Walk!' },
+        { name: 'Calm', emoji: '😌', bg: 'bg-mintPastel', challengeId: 'oc3', text: 'Keep your peaceful flow with a Desk & Full-Body Stretch.' },
+        { name: 'Motivated', emoji: '🤩', bg: 'bg-pinkPastel', challengeId: 'oc5', text: 'Put that drive into a Short Cardio & Core Routine!' },
+        { name: 'Relaxed', emoji: '😎', bg: 'bg-skyPastel', challengeId: 'oc6', text: 'Enjoy the outdoors with a 15-min Nature Exploration.' },
+        { name: 'Tired', emoji: '😴', bg: 'bg-softLavender', challengeId: 'oc1', text: 'Recharge gently with a Hydration & Posture Reset.' },
+        { name: 'Stressed', emoji: '😫', bg: 'bg-pinkPastel', challengeId: 'oc3', text: 'Release study tension with a Desk & Full-Body Stretch.' },
+        { name: 'Sad', emoji: '😔', bg: 'bg-skyPastel', challengeId: 'oc4', text: 'Fresh air helps—try a gentle 10-min Campus Walk.' },
+        { name: 'Frustrated', emoji: '😤', bg: 'bg-yellowPastel', challengeId: 'oc2', text: 'Step away and clear your head with a Corridor Walk.' },
+        { name: 'Grateful', emoji: '🥰', bg: 'bg-mintPastel', challengeId: 'oc6', text: 'Celebrate today with an Outdoor Nature Exploration.' },
+      ],
+      historyLogs: [
+        { id: 'hl1', title: 'Post-Lecture Corridor Walk', category: 'Light Movement', duration: '10 min', date: 'Dec 11, 2026 • 01:15 PM', xp: 50, icon: '🚶‍♀️', bg: 'bg-skyPastel' },
+        { id: 'hl2', title: 'Morning Hydration & Posture Reset', category: 'Hydration & Stretch', duration: '5 min', date: 'Dec 11, 2026 • 09:30 AM', xp: 30, icon: '💧', bg: 'bg-mintPastel' },
+        { id: 'hl3', title: 'Outdoor Nature Exploration', category: 'Outdoor Exploration', duration: '15 min', date: 'Dec 10, 2026 • 05:20 PM', xp: 80, icon: '🌳', bg: 'bg-mintPastel' },
+        { id: 'hl4', title: 'Desk & Full-Body Stretch', category: 'Flexibility', duration: '10 min', date: 'Dec 9, 2026 • 04:10 PM', xp: 50, icon: '🧘', bg: 'bg-yellowPastel' },
+      ],
+      notifications: [
+        { id: 'n1', title: 'YouTube Approaching Limit (87%)', desc: 'Only 8 minutes remaining before Pause2Play starts an active break.', time: '4m ago', icon: '⚠️', unread: true },
+        { id: 'n2', title: 'TikTok Approaching Limit (80%)', desc: '12 minutes left on TikTok today. Plan a quick stretch soon!', time: '18m ago', icon: '⏳', unread: true },
+        { id: 'n3', title: '6-Day Streak Milestone 🔥', desc: 'You completed offline breaks 6 days in a row!', time: '3h ago', icon: '🏆', unread: false },
+      ],
+      streakDaysDec2026: [1, 3, 5, 6, 7, 8, 9, 10, 11],
+      appsCatFilter: 'All',
+      chalDurFilter: 'All',
+      overlay: {
+        blockedAppName: 'YouTube',
+        challengeIndex: 0,
+        totalSeconds: 300,
+        remainingSeconds: 300,
+        running: false,
+        intervalId: null,
+      }
+    };
+
+    // =========================================================
+    // TOP-LEVEL VIEW & TAB SWITCHING
+    // =========================================================
+    function showView(viewKey) {
+      ['view-onboarding', 'view-login', 'view-register', 'view-goals', 'main-app-view'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      if (viewKey === 'onboarding') document.getElementById('view-onboarding').classList.remove('hidden');
+      else if (viewKey === 'login') document.getElementById('view-login').classList.remove('hidden');
+      else if (viewKey === 'register') document.getElementById('view-register').classList.remove('hidden');
+      else if (viewKey === 'goals') document.getElementById('view-goals').classList.remove('hidden');
+      else {
+        document.getElementById('main-app-view').classList.remove('hidden');
+        switchMainTab(viewKey);
+      }
+    }
+
+    function switchMainTab(tabKey) {
+      document.querySelectorAll('.main-tab').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabKey}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabKey) {
+          btn.classList.remove('text-textMuted', 'font-bold');
+          btn.classList.add('text-primary', 'font-extrabold');
+        } else {
+          btn.classList.remove('text-primary', 'font-extrabold');
+          btn.classList.add('text-textMuted', 'font-bold');
+        }
+      });
+
+      renderAll();
+    }
+
+    // =========================================================
+    // 1. ONBOARDING SLIDES
+    // =========================================================
+    function setOnboardSlide(idx) {
+      state.onboardIndex = idx;
+      document.querySelectorAll('.onboard-slide').forEach((el, i) => {
+        el.classList.toggle('hidden', i !== idx);
+      });
+
+      const dots = document.getElementById('onboard-dots').children;
+      Array.from(dots).forEach((dot, i) => {
+        dot.className = i === idx
+          ? 'w-6 h-2 rounded-full bg-primary transition-all'
+          : 'w-2 h-2 rounded-full bg-textMuted/30 transition-all';
+      });
+
+      const primaryBtn = document.getElementById('onboard-primary-cta');
+      const finalGroup = document.getElementById('onboard-final-ctas');
+
+      if (idx === 2) {
+        primaryBtn.classList.add('hidden');
+        finalGroup.classList.remove('hidden');
+      } else {
+        primaryBtn.classList.remove('hidden');
+        finalGroup.classList.add('hidden');
+        primaryBtn.textContent = idx === 0 ? 'Get Started' : 'Next';
+      }
+    }
+
+    function advanceOnboardSlide() {
+      if (state.onboardIndex < 2) {
+        setOnboardSlide(state.onboardIndex + 1);
+      }
+    }
+
+    // =========================================================
+    // 2. LOGIN, REGISTER & GOAL SETUP
+    // =========================================================
+    function quickFillDemoStudent() {
+      document.getElementById('login-email-input').value = 'husna@student.iium.edu.my';
+      document.getElementById('login-pass-input').value = 'pause2play2026';
+      state.user.fullName = 'Husna Humaira';
+      state.user.firstName = 'Husna';
+      triggerToast('Demo credentials filled! Tap Sign In or launching...', '⚡');
+      setTimeout(() => {
+        renderAll();
+        showView('home');
+      }, 450);
+    }
+
+    function submitLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email-input').value.trim();
+      if (email && !email.toLowerCase().includes('husna')) {
+        const prefix = email.split('@')[0].replace(/[._]/g, ' ');
+        const formatted = prefix.charAt(0).toUpperCase() + prefix.slice(1);
+        state.user.fullName = formatted;
+        state.user.firstName = formatted.split(' ')[0];
+      }
+      renderAll();
+      showView('home');
+      triggerToast(`Welcome back, ${state.user.firstName}!`, '👋');
+    }
+
+    function selectAgePill(age, btn) {
+      state.user.ageGroup = age;
+      document.querySelectorAll('.age-pill-btn').forEach(b => {
+        b.className = 'age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 transition';
+      });
+      btn.className = 'age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-primary text-white shadow-sm transition';
+    }
+
+    function submitRegister(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('reg-name-input').value.trim() || 'Husna Humaira';
+      const email = document.getElementById('reg-email-input').value.trim() || 'husna@student.iium.edu.my';
+      state.user.fullName = fullName;
+      state.user.firstName = fullName.split(' ')[0];
+      state.user.email = email;
+      showView('goals');
+    }
+
+    function selectWellnessGoal(card, goalName) {
+      state.user.wellnessGoal = goalName;
+      document.querySelectorAll('.wellness-card').forEach(c => {
+        c.classList.remove('border-primary');
+        c.classList.add('border-transparent');
+      });
+      card.classList.remove('border-transparent');
+      card.classList.add('border-primary');
+    }
+
+    function toggleChallengeChip(chip, name) {
+      const idx = state.user.preferredChallenges.indexOf(name);
+      if (idx > -1) {
+        if (state.user.preferredChallenges.length > 1) {
+          state.user.preferredChallenges.splice(idx, 1);
+          chip.className = 'chal-chip px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-white text-textPrimary border border-purple-100 transition';
+        }
+      } else {
+        state.user.preferredChallenges.push(name);
+        chip.className = 'chal-chip px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-primary text-white transition';
+      }
+    }
+
+    function updateGoalSlider(mins) {
+      state.user.dailyAllowanceMins = Number(mins);
+      document.getElementById('goal-slider-label').textContent = formatDuration(Number(mins));
+    }
+
+    function selectBreakDurPill(mins, btn) {
+      state.user.preferredBreakDur = mins;
+      document.querySelectorAll('.break-dur-pill').forEach(b => {
+        b.className = 'break-dur-pill py-2 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 transition';
+      });
+      btn.className = 'break-dur-pill py-2 rounded-full text-xs font-extrabold bg-primary text-white shadow-sm transition';
+    }
+
+    function launchPause2Play() {
+      renderAll();
+      showView('home');
+      triggerToast('Goals saved! Pause2Play is active.', '🎯');
+    }
+
+    // =========================================================
+    // 3. HOME DASHBOARD RENDERING
+    // =========================================================
+    function formatDuration(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `${m}m`;
+      return `${h}h ${m.toString().padStart(2, '0')}m`;
+    }
+
+    function renderHomeDashboard() {
+      document.getElementById('dash-greeting-name').textContent = state.user.firstName;
+      document.getElementById('dash-level-pill').textContent = `Level ${state.user.level}`;
+      document.getElementById('dash-streak-pill').textContent = `🔥 ${state.user.streak}-Day Streak`;
+
+      const xpInLevel = state.user.xp % 500;
+      document.getElementById('dash-xp-text').textContent = `${xpInLevel} / 500 XP`;
+      document.getElementById('dash-xp-bar').style.width = `${Math.min(100, Math.round((xpInLevel / 500) * 100))}%`;
+
+      // Total screen time starts at 130m (2h 10m) baseline + any added simulation minutes
+      const baseDelta = state.apps.reduce((acc, a) => acc + a.usedMins, 0) - 165;
+      const totalUsed = Math.max(0, 130 + baseDelta);
+      const goal = state.user.dailyAllowanceMins;
+      const remaining = Math.max(0, goal - totalUsed);
+      const pct = Math.min(100, Math.round((totalUsed / goal) * 100));
+
+      document.getElementById('dash-usage-headline').innerHTML = `${formatDuration(totalUsed)} <span class="text-xs font-bold text-textMuted">of ${formatDuration(goal)} goal</span>`;
+      document.getElementById('dash-remaining-badge').textContent = remaining > 0 ? `${formatDuration(remaining)} left` : 'Limit Reached';
+      document.getElementById('dash-ring-percent').textContent = `${pct}%`;
+      document.getElementById('dash-monitored-count').textContent = `${state.apps.filter(a => a.active).length} Active`;
+      document.getElementById('dash-breaks-today-count').textContent = `${state.completedToday.length} Completed`;
+
+      const arc = document.getElementById('dash-ring-arc');
+      const offset = 251.2 - (pct / 100) * 251.2;
+      arc.style.strokeDashoffset = offset;
+      arc.style.stroke = pct >= 90 ? '#E5487B' : '#6B4CE6';
+
+      // Monitored Apps Grouped by Category
+      const categories = ['Social Media', 'Video Entertainment', 'Mobile Games'];
+      const groupsContainer = document.getElementById('dash-monitored-groups');
+      groupsContainer.innerHTML = categories.map(cat => {
+        const catApps = state.apps.filter(a => a.category === cat);
+        if (catApps.length === 0) return '';
+        return `
+          <div class="rounded-[24px] bg-white p-3.5 shadow-2xs border border-purple-50 space-y-2.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-textMuted">${cat}</div>
+            ${catApps.map(app => {
+              const ratio = app.usedMins / app.limitMins;
+              const appPct = Math.min(100, Math.round(ratio * 100));
+              const left = Math.max(0, app.limitMins - app.usedMins);
+              const isLocked = ratio >= 1;
+              const isApproaching = ratio >= 0.8 && !isLocked;
+
+              let barColor = 'bg-mintAccent';
+              let statusHtml = `<span class="px-2 py-0.5 rounded-full bg-mintPastel text-mintAccent text-[10px] font-extrabold">${left}m left</span>`;
+              if (isLocked) {
+                barColor = 'bg-pinkAccent';
+                statusHtml = `<span class="px-2 py-0.5 rounded-full bg-pinkPastel text-pinkAccent text-[10px] font-extrabold">🔒 Limit Hit</span>`;
+              } else if (isApproaching) {
+                barColor = 'bg-yellowAccent';
+                statusHtml = `<span class="px-2 py-0.5 rounded-full bg-yellowPastel text-yellowAccent text-[10px] font-extrabold">⚠️ Approaching Limit</span>`;
+              }
+
+              return `
+                <div class="pt-1 border-t border-gray-50 first:border-t-0 first:pt-0">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-9 h-9 rounded-xl ${app.pillBg} flex items-center justify-center text-base shrink-0">${app.icon}</span>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-xs font-extrabold text-textPrimary">${app.name}</span>
+                          ${statusHtml}
+                        </div>
+                        <span class="text-[11px] font-semibold text-textMuted">${app.usedMins}m / ${app.limitMins}m used ${!isLocked && isApproaching ? `• ${left}m left` : ''}</span>
+                      </div>
+                    </div>
+                    <button onclick="addSimulatedAppUsage('${app.id}', 10)" class="px-2.5 py-1.5 rounded-full bg-softLavender hover:bg-primary hover:text-white text-primary text-[11px] font-extrabold shrink-0 transition active:scale-95">
+                      +10m
+                    </button>
+                  </div>
+                  <div class="w-full h-1.5 bg-canvas rounded-full overflow-hidden">
+                    <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${appPct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      // Completed Offline Challenges (Today)
+      const completedContainer = document.getElementById('dash-completed-today-list');
+      completedContainer.innerHTML = state.completedToday.map(item => `
+        <div class="rounded-[22px] bg-white p-3.5 shadow-2xs border border-purple-50 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl ${item.bg} flex items-center justify-center text-lg">${item.icon}</div>
+            <div>
+              <h4 class="text-xs font-extrabold text-textPrimary">${item.title}</h4>
+              <p class="text-[11px] font-semibold text-textMuted">${item.duration} min • ${item.time}</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-mintPastel text-mintAccent text-[11px] font-extrabold">+${item.xp} XP</span>
+        </div>
+      `).join('');
+    }
+
+    function addSimulatedAppUsage(appId, minsToAdd) {
+      const app = state.apps.find(a => a.id === appId);
+      if (!app) return;
+
+      const prevRatio = app.usedMins / app.limitMins;
+      app.usedMins += minsToAdd;
+      const newRatio = app.usedMins / app.limitMins;
+
+      renderAll();
+
+      if (newRatio >= 1) {
+        pushNotification(`${app.name} Limit Reached!`, `You reached your ${app.limitMins}m daily limit. Take an offline break to unlock 15m.`, '🔒');
+        if (app.active) {
+          openBreakOverlay(app.name);
+        } else {
+          triggerToast(`${app.name} reached its daily limit!`, '🔒');
+        }
+      } else if (newRatio >= 0.8 && prevRatio < 0.8) {
+        const left = app.limitMins - app.usedMins;
+        pushNotification(`${app.name} Approaching Limit`, `Only ${left}m left on ${app.name} today.`, '⚠️');
+        triggerToast(`⚠️ ${app.name} approaching limit (${left}m left)!`, '⚠️');
+      } else {
+        triggerToast(`Added +${minsToAdd}m usage to ${app.name}`, '⏳');
+      }
+    }
+
+    // =========================================================
+    // 4. APPS & LIMITS TAB
+    // =========================================================
+    function setAppsCategoryFilter(cat, btn) {
+      state.appsCatFilter = cat;
+      document.querySelectorAll('.app-cat-pill').forEach(p => {
+        p.className = 'app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 shrink-0';
+      });
+      btn.className = 'app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-primary text-white shrink-0';
+      renderAppsTab();
+    }
+
+    function renderAppsTab() {
+      const list = state.appsCatFilter === 'All'
+        ? state.apps
+        : state.apps.filter(a => a.category === state.appsCatFilter);
+
+      document.getElementById('apps-detailed-list').innerHTML = list.map(app => {
+        const ratio = app.usedMins / app.limitMins;
+        const pct = Math.min(100, Math.round(ratio * 100));
+        const left = Math.max(0, app.limitMins - app.usedMins);
+        const barColor = ratio >= 1 ? 'bg-pinkAccent' : ratio >= 0.8 ? 'bg-yellowAccent' : 'bg-mintAccent';
+
+        return `
+          <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl ${app.pillBg} flex items-center justify-center text-xl">${app.icon}</div>
+                <div>
+                  <h4 class="text-sm font-black text-textPrimary">${app.name}</h4>
+                  <p class="text-[11px] font-semibold text-textMuted">${app.category}</p>
+                </div>
+              </div>
+              <!-- Active Restriction Toggle Switch -->
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" ${app.active ? 'checked' : ''} onchange="toggleAppRestriction('${app.id}')" class="sr-only peer">
+                <div class="w-10 h-5.5 bg-gray-200 rounded-full peer peer-checked:bg-primary relative transition after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4.5"></div>
+              </label>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-textPrimary">${app.usedMins}m / ${app.limitMins}m daily limit</span>
+                <span class="px-2.5 py-0.5 rounded-full ${ratio >= 1 ? 'bg-pinkPastel text-pinkAccent' : 'bg-mintPastel text-mintAccent'} text-[10px] font-extrabold">
+                  ${ratio >= 1 ? 'Limit Reached' : `${left}m remaining`}
+                </span>
+              </div>
+              <div class="w-full h-2 bg-canvas rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-1.5">
+                <button onclick="adjustAppDailyLimit('${app.id}', -15)" class="w-8 h-8 rounded-full bg-canvas hover:bg-softLavender text-textPrimary font-extrabold text-xs transition">-15m</button>
+                <button onclick="adjustAppDailyLimit('${app.id}', 15)" class="w-8 h-8 rounded-full bg-canvas hover:bg-softLavender text-textPrimary font-extrabold text-xs transition">+15m</button>
+              </div>
+              <button onclick="addSimulatedAppUsage('${app.id}', 10)" class="px-3.5 py-2 rounded-full bg-softLavender hover:bg-primary hover:text-white text-primary text-xs font-extrabold transition">
+                +10m Usage
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleAppRestriction(appId) {
+      const app = state.apps.find(a => a.id === appId);
+      if (app) {
+        app.active = !app.active;
+        triggerToast(`${app.name} restriction ${app.active ? 'enabled' : 'paused'}`, '🛡️');
+        renderHomeDashboard();
+      }
+    }
+
+    function adjustAppDailyLimit(appId, delta) {
+      const app = state.apps.find(a => a.id === appId);
+      if (!app) return;
+      app.limitMins = Math.max(15, Math.min(240, app.limitMins + delta));
+      renderAll();
+      triggerToast(`${app.name} daily limit set to ${app.limitMins}m`, '⏱️');
+    }
+
+    function openAddAppSheet() {
+      document.getElementById('add-app-sheet-backdrop').classList.remove('hidden');
+    }
+
+    function closeAddAppSheet() {
+      document.getElementById('add-app-sheet-backdrop').classList.add('hidden');
+    }
+
+    function submitNewRestrictedApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-restricted-name').value.trim();
+      const cat = document.getElementById('new-restricted-cat').value;
+      const limit = Number(document.getElementById('new-restricted-limit').value);
+      const iconMap = { 'Social Media': '💬', 'Video Entertainment': '🎬', 'Mobile Games': '🕹️' };
+      const bgMap = { 'Social Media': 'bg-pinkPastel', 'Video Entertainment': 'bg-yellowPastel', 'Mobile Games': 'bg-skyPastel' };
+
+      state.apps.push({
+        id: 'app_' + Date.now(),
+        name,
+        category: cat,
+        icon: iconMap[cat] || '📱',
+        pillBg: bgMap[cat] || 'bg-softLavender',
+        usedMins: 0,
+        limitMins: limit,
+        active: true
+      });
+
+      document.getElementById('new-restricted-name').value = '';
+      closeAddAppSheet();
+      renderAll();
+      triggerToast(`${name} added (${limit}m daily limit)`, '🛡️');
+    }
+
+    // =========================================================
+    // 5. CHALLENGES, MOOD CHECK-IN & HISTORY TAB
+    // =========================================================
+    function switchChallengesSubView(subKey, btn) {
+      ['subview-offline', 'subview-mood', 'subview-history'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(`subview-${subKey}`).classList.remove('hidden');
+
+      document.querySelectorAll('.chal-sub-pill').forEach(p => {
+        p.className = 'chal-sub-pill py-2 rounded-full text-[11px] font-extrabold text-textMuted transition';
+      });
+      if (btn) {
+        btn.className = 'chal-sub-pill py-2 rounded-full text-[11px] font-extrabold bg-primary text-white transition';
+      }
+    }
+
+    function openMoodCheckInFromHome() {
+      switchMainTab('challenges');
+      const moodPill = document.querySelectorAll('.chal-sub-pill')[1];
+      switchChallengesSubView('mood', moodPill);
+    }
+
+    function setChallengeDurFilter(dur, btn) {
+      state.chalDurFilter = dur;
+      document.querySelectorAll('.dur-filter-pill').forEach(p => {
+        p.className = 'dur-filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100';
+      });
+      btn.className = 'dur-filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-primary text-white';
+      renderChallengesTab();
+    }
+
+    function renderChallengesTab() {
+      const filtered = state.chalDurFilter === 'All'
+        ? state.offlineChallenges
+        : state.offlineChallenges.filter(c => c.duration === state.chalDurFilter);
+
+      document.getElementById('offline-challenges-cards').innerHTML = filtered.map((ch, idx) => `
+        <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50 space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl ${ch.bg} flex items-center justify-center text-xl shrink-0">${ch.icon}</div>
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
+                  <span class="px-2 py-0.5 rounded-full ${ch.bg} ${ch.accent} text-[10px] font-extrabold">${ch.duration} min • +${ch.xp} XP</span>
+                  <span class="text-[10px] font-bold text-textMuted">${ch.tag}</span>
+                </div>
+                <h4 class="text-sm font-black text-textPrimary">${ch.title}</h4>
+              </div>
+            </div>
+          </div>
+
+          <ul class="text-xs text-textMuted font-medium space-y-1 pl-4 list-disc">
+            ${ch.steps.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+
+          <button onclick="startSpecificChallengeInOverlay('${ch.id}')" class="w-full py-2.5 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-xs transition active:scale-[0.98]">
+            Start Challenge
+          </button>
+        </div>
+      `).join('');
+
+      // 3x3 Pastel Mood Grid
+      document.getElementById('mood-3x3-grid').innerHTML = state.moods.map(m => `
+        <button onclick="selectMoodTile('${m.name}')" data-mood="${m.name}" class="mood-tile p-3 rounded-[20px] ${m.bg} flex flex-col items-center justify-center gap-1 border-2 border-transparent hover:scale-[1.03] transition active:scale-95">
+          <span class="text-2xl">${m.emoji}</span>
+          <span class="text-[11px] font-extrabold text-textPrimary">${m.name}</span>
+        </button>
+      `).join('');
+
+      // History Tab Stats & December 2026 Calendar
+      document.getElementById('hist-stat-completed').textContent = state.user.totalBreaksCompleted;
+      document.getElementById('hist-stat-mins').textContent = `${state.user.totalBreakMinutes}m`;
+      document.getElementById('hist-stat-streak').textContent = `${state.user.streak} Days`;
+
+      // Dec 1, 2026 is Tuesday -> 1 leading spacer cell
+      let calHtml = `<span></span>`;
+      for (let d = 1; d <= 31; d++) {
+        const isActive = state.streakDaysDec2026.includes(d);
+        calHtml += `
+          <div class="w-7 h-7 mx-auto rounded-full flex items-center justify-center ${isActive ? 'bg-primary text-white shadow-2xs' : 'text-textPrimary'}">
+            ${d}
+          </div>
+        `;
+      }
+      document.getElementById('dec-2026-calendar').innerHTML = calHtml;
+
+      document.getElementById('history-chronological-list').innerHTML = state.historyLogs.map(log => `
+        <div class="rounded-[22px] bg-white p-3.5 shadow-2xs border border-purple-50 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl ${log.bg} flex items-center justify-center text-lg">${log.icon}</div>
+            <div>
+              <h4 class="text-xs font-extrabold text-textPrimary">${log.title}</h4>
+              <p class="text-[10px] font-semibold text-textMuted">${log.category} • ${log.duration} • ${log.date}</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-mintPastel text-mintAccent text-[10px] font-extrabold">+${log.xp} XP</span>
+        </div>
+      `).join('');
+    }
+
+    function selectMoodTile(moodName) {
+      const mood = state.moods.find(m => m.name === moodName);
+      if (!mood) return;
+
+      document.querySelectorAll('.mood-tile').forEach(t => {
+        t.classList.toggle('border-primary', t.dataset.mood === moodName);
+        t.classList.toggle('border-transparent', t.dataset.mood !== moodName);
+      });
+
+      const recCard = document.getElementById('mood-rec-card');
+      document.getElementById('mood-rec-emoji').textContent = mood.emoji;
+      document.getElementById('mood-rec-message').textContent = `Logged "${mood.name}": ${mood.text}`;
+      document.getElementById('mood-rec-start-btn').onclick = () => startSpecificChallengeInOverlay(mood.challengeId);
+      recCard.classList.remove('hidden');
+
+      triggerToast(`Mood logged: ${mood.name} ${mood.emoji}`, mood.emoji);
+    }
+
+    // =========================================================
+    // 6. PROFILE TAB
+    // =========================================================
+    function renderProfileTab() {
+      document.getElementById('prof-full-name').textContent = state.user.fullName;
+      document.getElementById('prof-age-badge').textContent = `Age Group: ${state.user.ageGroup}`;
+      document.getElementById('prof-level-label').textContent = `Level ${state.user.level} • Campus Mover`;
+
+      const xpInLevel = state.user.xp % 500;
+      document.getElementById('prof-xp-label').textContent = `${xpInLevel} / 500 XP`;
+      document.getElementById('prof-xp-bar').style.width = `${Math.min(100, Math.round((xpInLevel / 500) * 100))}%`;
+
+      document.getElementById('prof-goal-display').textContent = formatDuration(state.user.dailyAllowanceMins);
+      document.getElementById('prof-goal-slider').value = state.user.dailyAllowanceMins;
+
+      [5, 10, 15].forEach(d => {
+        const el = document.getElementById(`prof-dur-${d}`);
+        if (el) {
+          el.className = state.user.preferredBreakDur === d
+            ? 'py-2 rounded-full text-xs font-extrabold bg-primary text-white'
+            : 'py-2 rounded-full text-xs font-extrabold bg-canvas text-textMuted';
+        }
+      });
+
+      const allPrefs = ['Stretching', 'Drinking Water', 'Building Walk', 'Campus Walk', 'Short Exercise', 'Outdoor Exploration'];
+      document.getElementById('prof-activity-toggles').innerHTML = allPrefs.map(pref => {
+        const enabled = state.user.preferredChallenges.includes(pref);
+        return `
+          <label class="flex items-center justify-between p-2.5 rounded-2xl bg-canvas cursor-pointer">
+            <span class="font-bold text-textPrimary">${pref}</span>
+            <input type="checkbox" ${enabled ? 'checked' : ''} onchange="toggleProfilePref('${pref}')" class="w-4 h-4 accent-primary">
+          </label>
+        `;
+      }).join('');
+    }
+
+    function updateProfileGoalSlider(mins) {
+      state.user.dailyAllowanceMins = Number(mins);
+      renderAll();
+    }
+
+    function updateProfileBreakDur(mins) {
+      state.user.preferredBreakDur = mins;
+      renderProfileTab();
+      triggerToast(`Preferred break duration updated to ${mins} min`, '⏱️');
+    }
+
+    function toggleProfilePref(pref) {
+      const idx = state.user.preferredChallenges.indexOf(pref);
+      if (idx > -1) state.user.preferredChallenges.splice(idx, 1);
+      else state.user.preferredChallenges.push(pref);
+      triggerToast(`Updated ${pref} preference`, '🎯');
+    }
+
+    function logoutUser() {
+      showView('onboarding');
+      setOnboardSlide(0);
+      triggerToast('Signed out of Pause2Play', '👋');
+    }
+
+    // =========================================================
+    // 7. FULL-SCREEN BREAK RESTRICTION OVERLAY & TIMER
+    // =========================================================
+    function openBreakOverlay(appName) {
+      const appObj = state.apps.find(a => a.name === appName);
+      const headline = appObj
+        ? `${appObj.name} Limit Reached • ${appObj.usedMins}m / ${appObj.limitMins}m`
+        : `${appName} Pause • Active Break Time`;
+
+      state.overlay.blockedAppName = appName;
+      document.getElementById('overlay-blocked-headline').textContent = headline;
+
+      setOverlayChallengeIndex(state.overlay.challengeIndex);
+      document.getElementById('break-restriction-overlay').classList.remove('hidden');
+    }
+
+    function startSpecificChallengeInOverlay(challengeId) {
+      const idx = state.offlineChallenges.findIndex(c => c.id === challengeId);
+      state.overlay.blockedAppName = 'Focus Break';
+      document.getElementById('overlay-blocked-headline').textContent = 'Active Physical Break Session';
+      setOverlayChallengeIndex(idx >= 0 ? idx : 0);
+      document.getElementById('break-restriction-overlay').classList.remove('hidden');
+      toggleOverlayCountdown();
+    }
+
+    function setOverlayChallengeIndex(idx) {
+      clearInterval(state.overlay.intervalId);
+      state.overlay.running = false;
+      state.overlay.challengeIndex = idx % state.offlineChallenges.length;
+      const ch = state.offlineChallenges[state.overlay.challengeIndex];
+
+      state.overlay.totalSeconds = ch.duration * 60;
+      state.overlay.remainingSeconds = ch.duration * 60;
+
+      document.getElementById('overlay-chal-meta').textContent = `${ch.duration} min • +${ch.xp} XP`;
+      document.getElementById('overlay-chal-title').textContent = ch.title;
+      document.getElementById('overlay-chal-desc').textContent = ch.desc;
+      document.getElementById('overlay-start-pause-btn').textContent = '▶ Start Break Timer';
+      document.getElementById('overlay-timer-state').textContent = 'Ready';
+      updateOverlayTimerVisuals();
+    }
+
+    function shuffleOverlayChallenge() {
+      setOverlayChallengeIndex(state.overlay.challengeIndex + 1);
+    }
+
+    function toggleOverlayCountdown() {
+      const btn = document.getElementById('overlay-start-pause-btn');
+      const stateLabel = document.getElementById('overlay-timer-state');
+
+      if (state.overlay.running) {
+        clearInterval(state.overlay.intervalId);
+        state.overlay.running = false;
+        btn.textContent = '▶ Resume Timer';
+        stateLabel.textContent = 'Paused';
+      } else {
+        state.overlay.running = true;
+        btn.textContent = '⏸ Pause Timer';
+        stateLabel.textContent = 'In Progress';
+        state.overlay.intervalId = setInterval(() => {
+          state.overlay.remainingSeconds--;
+          updateOverlayTimerVisuals();
+          if (state.overlay.remainingSeconds <= 0) {
+            completeOverlayBreakNow();
+          }
+        }, 1000);
+      }
+    }
+
+    function updateOverlayTimerVisuals() {
+      const { totalSeconds, remainingSeconds } = state.overlay;
+      const m = Math.floor(remainingSeconds / 60);
+      const s = remainingSeconds % 60;
+      document.getElementById('overlay-timer-clock').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+      const progress = remainingSeconds / totalSeconds;
+      const offset = 326.7 * (1 - progress);
+      document.getElementById('overlay-timer-ring').style.strokeDashoffset = offset;
+    }
+
+    function completeOverlayBreakNow() {
+      clearInterval(state.overlay.intervalId);
+      state.overlay.running = false;
+
+      const ch = state.offlineChallenges[state.overlay.challengeIndex];
+      state.user.xp += ch.xp;
+      state.user.level = Math.floor(state.user.xp / 500) + 4;
+      state.user.totalBreaksCompleted += 1;
+      state.user.totalBreakMinutes += ch.duration;
+
+      if (state.completedToday.length === 2) {
+        state.user.streak = 7;
+      }
+
+      const nowStr = 'Just now';
+      state.completedToday.unshift({
+        id: 'ct_' + Date.now(),
+        title: ch.title,
+        duration: ch.duration,
+        time: nowStr,
+        xp: ch.xp,
+        icon: ch.icon,
+        bg: ch.bg
+      });
+
+      state.historyLogs.unshift({
+        id: 'hl_' + Date.now(),
+        title: ch.title,
+        category: ch.tag,
+        duration: `${ch.duration} min`,
+        date: `Dec 11, 2026 • ${nowStr}`,
+        xp: ch.xp,
+        icon: ch.icon,
+        bg: ch.bg
+      });
+
+      // Unlock a 15-minute mindful grace allowance on restricted apps at/above limit
+      state.apps.forEach(a => {
+        if (a.usedMins >= a.limitMins) {
+          a.limitMins += 15;
+        }
+      });
+
+      closeBreakOverlay();
+      renderAll();
+      triggerToast(`🎉 +${ch.xp} XP earned! 15m mindful allowance unlocked.`, '🎉');
+    }
+
+    function grantMindfulFiveMinutes() {
+      const appObj = state.apps.find(a => a.name === state.overlay.blockedAppName);
+      if (appObj && appObj.usedMins >= appObj.limitMins) {
+        appObj.limitMins += 5;
+      }
+      closeBreakOverlay();
+      renderAll();
+      triggerToast('Mindful Check: +5m temporary allowance granted.', '⏳');
+    }
+
+    function closeBreakOverlay() {
+      clearInterval(state.overlay.intervalId);
+      state.overlay.running = false;
+      document.getElementById('break-restriction-overlay').classList.add('hidden');
+    }
+
+    // =========================================================
+    // NOTIFICATIONS & TOAST HELPERS
+    // =========================================================
+    function pushNotification(title, desc, icon) {
+      state.notifications.unshift({
+        id: 'n_' + Date.now(),
+        title,
+        desc,
+        time: 'Just now',
+        icon,
+        unread: true
+      });
+      updateNotifUnreadBadge();
+    }
+
+    function updateNotifUnreadBadge() {
+      const count = state.notifications.filter(n => n.unread).length;
+      const badge = document.getElementById('notif-unread-badge');
+      badge.textContent = count;
+      badge.classList.toggle('hidden', count === 0);
+    }
+
+    function openNotifDrawer() {
+      state.notifications.forEach(n => n.unread = false);
+      updateNotifUnreadBadge();
+
+      document.getElementById('notif-drawer-items').innerHTML = state.notifications.map(n => `
+        <div class="rounded-[20px] bg-white p-3.5 shadow-2xs border border-purple-50 flex items-start gap-3">
+          <span class="w-9 h-9 rounded-xl bg-softLavender flex items-center justify-center text-base shrink-0">${n.icon}</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-extrabold text-textPrimary">${n.title}</h4>
+              <span class="text-[10px] font-bold text-textMuted shrink-0">${n.time}</span>
+            </div>
+            <p class="text-[11px] font-medium text-textMuted mt-0.5 leading-snug">${n.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('notif-drawer-backdrop').classList.remove('hidden');
+    }
+
+    function closeNotifDrawer() {
+      document.getElementById('notif-drawer-backdrop').classList.add('hidden');
+    }
+
+    let toastTimer = null;
+    function triggerToast(msg, emoji = '✨') {
+      const toast = document.getElementById('in-phone-toast');
+      document.getElementById('toast-text').textContent = msg;
+      document.getElementById('toast-emoji').textContent = emoji;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function renderAll() {
+      renderHomeDashboard();
+      renderAppsTab();
+      renderChallengesTab();
+      renderProfileTab();
+      updateNotifUnreadBadge();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
