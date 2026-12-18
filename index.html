@@ -343,8 +343,8 @@
 
         <form onsubmit="submitLogin(event)" class="mt-6 space-y-4">
           <div>
-            <label class="block text-xs font-bold text-textPrimary mb-1.5">Email</label>
-            <input id="login-email-input" type="email" required placeholder="example@gmail.com"
+            <label class="block text-xs font-bold text-textPrimary mb-1.5">University Email</label>
+            <input id="login-email-input" type="email" required placeholder="husna@student.iium.edu.my"
               class="w-full px-4 py-3.5 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
           </div>
 
@@ -362,7 +362,7 @@
         <!-- Clean Quick Fill Demo Student Button inside Form -->
         <div class="mt-4">
           <button type="button" onclick="quickFillDemoStudent()" class="w-full py-3 rounded-full bg-mintPastel hover:brightness-97 text-mintAccent font-extrabold text-xs border border-emerald-200 flex items-center justify-center gap-2 transition active:scale-[0.98]">
-            <span>⚡</span> Quick Fill Demo Login (Husna)
+            <span>⚡</span> Quick Fill Demo Student (Husna)
           </button>
         </div>
       </div>
@@ -388,13 +388,13 @@
         <form onsubmit="submitRegister(event)" class="space-y-3.5">
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1">Full Name</label>
-            <input id="reg-name-input" type="text" required placeholder="Ali Smith"
+            <input id="reg-name-input" type="text" required placeholder="Husna Humaira"
               class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-textPrimary mb-1">Email</label>
-            <input id="reg-email-input" type="email" required placeholder="example@gmail.com"
+            <label class="block text-xs font-bold text-textPrimary mb-1">University Email</label>
+            <input id="reg-email-input" type="email" required placeholder="husna@student.iium.edu.my"
               class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
           </div>
 
@@ -772,16 +772,28 @@
       <!-- TAB 4: PROFILE TAB                                      -->
       <!-- ======================================================= -->
       <section id="tab-profile" class="main-tab hidden flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-24 space-y-4">
-        <!-- Student Avatar & Header -->
+        <!-- Profile Avatar & Header -->
         <div class="flex flex-col items-center text-center pt-1">
-          <div class="w-22 h-22 rounded-full bg-softLavender border-4 border-white shadow-md flex items-center justify-center text-4xl mb-2.5">
-            👩🏻‍🎓
-          </div>
+          <button type="button" onclick="openEditProfileSheet()" class="relative group mb-2.5 focus:outline-none" aria-label="Edit profile avatar">
+            <div class="w-[88px] h-[88px] rounded-full bg-softLavender border-4 border-white shadow-md flex items-center justify-center text-4xl transition group-hover:scale-[1.03]">
+              <span id="prof-avatar-emoji">👩🏻</span>
+            </div>
+            <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-white border-2 border-softLavender shadow-sm flex items-center justify-center text-xs group-hover:bg-softLavender transition">
+              ✏️
+            </span>
+          </button>
           <h1 id="prof-full-name" class="font-display text-xl font-black text-textPrimary">Husna Humaira</h1>
-          <p class="text-xs font-bold text-primary mt-0.5">BIT (EMT) • IIUM Student</p>
-          <span id="prof-age-badge" class="mt-1.5 px-3 py-0.5 rounded-full bg-white text-textMuted text-[11px] font-extrabold border border-purple-100">
-            Age Group: 18–25
-          </span>
+          <div class="flex flex-wrap items-center justify-center gap-1.5 mt-1.5">
+            <span id="prof-age-badge" class="px-3 py-0.5 rounded-full bg-white text-textMuted text-[11px] font-extrabold border border-purple-100">
+              Age Group: 18–25
+            </span>
+            <span id="prof-goal-badge" class="px-3 py-0.5 rounded-full bg-mintPastel text-mintAccent text-[11px] font-extrabold">
+              🎯 Move More &amp; Stay Active
+            </span>
+          </div>
+          <button type="button" onclick="openEditProfileSheet()" class="mt-2.5 bg-softLavender hover:bg-primary hover:text-white text-primary text-xs font-extrabold px-4 py-1.5 rounded-full transition">
+            ✏️ Edit Profile
+          </button>
         </div>
 
         <!-- Level 4 & XP Summary Card -->
@@ -1003,6 +1015,83 @@
       </div>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- IN-PHONE BOTTOM-SHEET MODAL: EDIT PROFILE                 -->
+    <!-- ========================================================= -->
+    <div id="edit-profile-sheet-backdrop" onclick="if (event.target === this) closeEditProfileSheet()" class="hidden absolute inset-0 z-50 bg-textPrimary/40 backdrop-blur-xs flex flex-col justify-end">
+      <div class="bg-white rounded-t-[32px] p-5 max-h-[85%] overflow-y-auto phone-scroll shadow-2xl animate-sheet">
+        <div class="flex items-center justify-between mb-3.5">
+          <h3 class="font-display text-base font-black text-textPrimary">Edit Profile</h3>
+          <button type="button" onclick="closeEditProfileSheet()" class="w-8 h-8 rounded-full bg-canvas text-textPrimary font-extrabold text-xs">✕</button>
+        </div>
+
+        <form onsubmit="saveProfileChanges(event)" class="space-y-3.5" novalidate>
+          <!-- Profile Avatar Picker -->
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-2">Profile Avatar</label>
+            <div id="edit-prof-avatar-grid" class="grid grid-cols-4 gap-2.5 justify-items-center">
+              <button type="button" onclick="selectEditAvatar('👩🏻')" data-avatar="👩🏻" class="edit-avatar-btn w-12 h-12 rounded-full bg-canvas border-2 border-transparent flex items-center justify-center text-2xl transition active:scale-95">👩🏻</button>
+              <button type="button" onclick="selectEditAvatar('😊')" data-avatar="😊" class="edit-avatar-btn w-12 h-12 rounded-full bg-canvas border-2 border-transparent flex items-center justify-center text-2xl transition active:scale-95">😊</button>
+              <button type="button" onclick="selectEditAvatar('🧘‍♀️')" data-avatar="🧘‍♀️" class="edit-avatar-btn w-12 h-12 rounded-full bg-canvas border-2 border-transparent flex items-center justify-center text-2xl transition active:scale-95">🧘‍♀️</button>
+              <button type="button" onclick="selectEditAvatar('🏃‍♀️')" data-avatar="🏃‍♀️" class="edit-avatar-btn w-12 h-12 rounded-full bg-canvas border-2 border-transparent flex items-center justify-center text-2xl transition active:scale-95">🏃‍♀️</button>
+              <button type="button" onclick="selectEditAvatar('🌸')" data-avatar="🌸" class="edit-avatar-btn w-12 h-12 rounded-full bg-canvas border-2 border-transparent flex items-center justify-center text-2xl transition active:scale-95">🌸</button>
+              <button type="button" onclick="selectEditAvatar('🌟')" data-avatar="🌟" class="edit-avatar-btn w-12 h-12 rounded-full bg-canvas border-2 border-transparent flex items-center justify-center text-2xl transition active:scale-95">🌟</button>
+              <button type="button" onclick="selectEditAvatar('🎧')" data-avatar="🎧" class="edit-avatar-btn w-12 h-12 rounded-full bg-canvas border-2 border-transparent flex items-center justify-center text-2xl transition active:scale-95">🎧</button>
+              <button type="button" onclick="selectEditAvatar('🐱')" data-avatar="🐱" class="edit-avatar-btn w-12 h-12 rounded-full bg-canvas border-2 border-transparent flex items-center justify-center text-2xl transition active:scale-95">🐱</button>
+            </div>
+          </div>
+
+          <!-- Full Name -->
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1">Full Name</label>
+            <input id="edit-prof-name" type="text" required placeholder="Enter your full name"
+              class="w-full px-4 py-3 rounded-2xl bg-canvas border border-purple-100 text-xs font-bold text-textPrimary focus:outline-none focus:border-primary" />
+            <p id="edit-prof-name-error" class="hidden text-[11px] font-bold text-pinkAccent mt-1">Please enter your full name.</p>
+          </div>
+
+          <!-- Email Address -->
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1">Email Address</label>
+            <input id="edit-prof-email" type="email" required placeholder="name@example.com"
+              class="w-full px-4 py-3 rounded-2xl bg-canvas border border-purple-100 text-xs font-bold text-textPrimary focus:outline-none focus:border-primary" />
+            <p id="edit-prof-email-error" class="hidden text-[11px] font-bold text-pinkAccent mt-1">Please enter a valid email address.</p>
+          </div>
+
+          <!-- Age Group -->
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1.5">Age Group</label>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" onclick="selectEditAgePill('18–21', this)" data-age="18–21" class="edit-age-pill-btn py-2 rounded-full text-xs font-extrabold bg-canvas text-textMuted border border-purple-100 transition">18–21</button>
+              <button type="button" onclick="selectEditAgePill('22–25', this)" data-age="22–25" class="edit-age-pill-btn py-2 rounded-full text-xs font-extrabold bg-canvas text-textMuted border border-purple-100 transition">22–25</button>
+              <button type="button" onclick="selectEditAgePill('18–25', this)" data-age="18–25" class="edit-age-pill-btn py-2 rounded-full text-xs font-extrabold bg-canvas text-textMuted border border-purple-100 transition">18–25</button>
+              <button type="button" onclick="selectEditAgePill('26+', this)" data-age="26+" class="edit-age-pill-btn py-2 rounded-full text-xs font-extrabold bg-canvas text-textMuted border border-purple-100 transition">26+</button>
+            </div>
+          </div>
+
+          <!-- Primary Wellness Goal -->
+          <div>
+            <label class="block text-xs font-bold text-textPrimary mb-1">Primary Wellness Goal</label>
+            <select id="edit-prof-goal" class="w-full px-3.5 py-3 rounded-2xl bg-canvas border border-purple-100 text-xs font-bold text-textPrimary focus:outline-none focus:border-primary">
+              <option value="Move More & Stay Active">Move More &amp; Stay Active</option>
+              <option value="Reduce Social Media Scrolling">Reduce Social Media Scrolling</option>
+              <option value="Improve Study Focus">Improve Study Focus</option>
+              <option value="Better Posture & Hydration">Better Posture &amp; Hydration</option>
+            </select>
+          </div>
+
+          <!-- Footer Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="closeEditProfileSheet()" class="w-full py-3 rounded-full bg-canvas text-textMuted text-xs font-extrabold transition hover:brightness-97">
+              Cancel
+            </button>
+            <button type="submit" class="w-full py-3 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-md transition active:scale-[0.98]">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
   </main>
 
   <!-- ========================================================= -->
@@ -1014,6 +1103,7 @@
       user: {
         fullName: 'Husna Humaira',
         firstName: 'Husna',
+        avatar: '👩🏻',
         email: 'husna@student.iium.edu.my',
         ageGroup: '18–25',
         wellnessGoal: 'Move More & Stay Active',
@@ -1145,6 +1235,10 @@
       }
     };
 
+    // Temporary editing state for Edit Profile bottom sheet
+    let editingAvatar = state.user.avatar;
+    let editingAgeGroup = state.user.ageGroup;
+
     // =========================================================
     // TOP-LEVEL VIEW & TAB SWITCHING
     // =========================================================
@@ -1224,6 +1318,7 @@
       document.getElementById('login-pass-input').value = 'pause2play2026';
       state.user.fullName = 'Husna Humaira';
       state.user.firstName = 'Husna';
+      state.user.email = 'husna@student.iium.edu.my';
       triggerToast('Demo credentials filled! Tap Sign In or launching...', '⚡');
       setTimeout(() => {
         renderAll();
@@ -1234,11 +1329,14 @@
     function submitLogin(e) {
       e.preventDefault();
       const email = document.getElementById('login-email-input').value.trim();
-      if (email && !email.toLowerCase().includes('husna')) {
-        const prefix = email.split('@')[0].replace(/[._]/g, ' ');
-        const formatted = prefix.charAt(0).toUpperCase() + prefix.slice(1);
-        state.user.fullName = formatted;
-        state.user.firstName = formatted.split(' ')[0];
+      if (email) {
+        state.user.email = email;
+        if (!email.toLowerCase().includes('husna')) {
+          const prefix = email.split('@')[0].replace(/[._]/g, ' ');
+          const formatted = prefix.charAt(0).toUpperCase() + prefix.slice(1);
+          state.user.fullName = formatted;
+          state.user.firstName = formatted.split(/\s+/)[0];
+        }
       }
       renderAll();
       showView('home');
@@ -1258,7 +1356,7 @@
       const fullName = document.getElementById('reg-name-input').value.trim() || 'Husna Humaira';
       const email = document.getElementById('reg-email-input').value.trim() || 'husna@student.iium.edu.my';
       state.user.fullName = fullName;
-      state.user.firstName = fullName.split(' ')[0];
+      state.user.firstName = fullName.split(/\s+/)[0];
       state.user.email = email;
       showView('goals');
     }
@@ -1590,7 +1688,7 @@
         ? state.offlineChallenges
         : state.offlineChallenges.filter(c => c.duration === state.chalDurFilter);
 
-      document.getElementById('offline-challenges-cards').innerHTML = filtered.map((ch, idx) => `
+      document.getElementById('offline-challenges-cards').innerHTML = filtered.map((ch) => `
         <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50 space-y-2.5">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -1673,11 +1771,13 @@
     }
 
     // =========================================================
-    // 6. PROFILE TAB
+    // 6. PROFILE TAB & EDIT PROFILE MODAL
     // =========================================================
     function renderProfileTab() {
+      document.getElementById('prof-avatar-emoji').textContent = state.user.avatar;
       document.getElementById('prof-full-name').textContent = state.user.fullName;
       document.getElementById('prof-age-badge').textContent = `Age Group: ${state.user.ageGroup}`;
+      document.getElementById('prof-goal-badge').textContent = `🎯 ${state.user.wellnessGoal}`;
       document.getElementById('prof-level-label').textContent = `Level ${state.user.level} • Campus Mover`;
 
       const xpInLevel = state.user.xp % 500;
@@ -1706,6 +1806,96 @@
           </label>
         `;
       }).join('');
+    }
+
+    function openEditProfileSheet() {
+      editingAvatar = state.user.avatar;
+      editingAgeGroup = state.user.ageGroup;
+
+      document.getElementById('edit-prof-name').value = state.user.fullName;
+      document.getElementById('edit-prof-email').value = state.user.email;
+      document.getElementById('edit-prof-goal').value = state.user.wellnessGoal;
+
+      document.getElementById('edit-prof-name-error').classList.add('hidden');
+      document.getElementById('edit-prof-email-error').classList.add('hidden');
+
+      updateEditAvatarHighlights();
+      updateEditAgeHighlights();
+
+      document.getElementById('edit-profile-sheet-backdrop').classList.remove('hidden');
+    }
+
+    function closeEditProfileSheet() {
+      document.getElementById('edit-profile-sheet-backdrop').classList.add('hidden');
+    }
+
+    function selectEditAvatar(emoji) {
+      editingAvatar = emoji;
+      updateEditAvatarHighlights();
+    }
+
+    function updateEditAvatarHighlights() {
+      document.querySelectorAll('.edit-avatar-btn').forEach(btn => {
+        const isSelected = btn.dataset.avatar === editingAvatar;
+        btn.className = isSelected
+          ? 'edit-avatar-btn w-12 h-12 rounded-full bg-softLavender border-2 border-primary flex items-center justify-center text-2xl transition active:scale-95 shadow-2xs'
+          : 'edit-avatar-btn w-12 h-12 rounded-full bg-canvas border-2 border-transparent flex items-center justify-center text-2xl transition active:scale-95';
+      });
+    }
+
+    function selectEditAgePill(age, btn) {
+      editingAgeGroup = age;
+      updateEditAgeHighlights();
+    }
+
+    function updateEditAgeHighlights() {
+      document.querySelectorAll('.edit-age-pill-btn').forEach(btn => {
+        const isSelected = btn.dataset.age === editingAgeGroup;
+        btn.className = isSelected
+          ? 'edit-age-pill-btn py-2 rounded-full text-xs font-extrabold bg-primary text-white shadow-sm transition'
+          : 'edit-age-pill-btn py-2 rounded-full text-xs font-extrabold bg-canvas text-textMuted border border-purple-100 transition';
+      });
+    }
+
+    function saveProfileChanges(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('edit-prof-name');
+      const emailInput = document.getElementById('edit-prof-email');
+      const goalInput = document.getElementById('edit-prof-goal');
+      const nameError = document.getElementById('edit-prof-name-error');
+      const emailError = document.getElementById('edit-prof-email-error');
+
+      const fullName = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      let hasError = false;
+      if (!fullName) {
+        nameError.classList.remove('hidden');
+        hasError = true;
+      } else {
+        nameError.classList.add('hidden');
+      }
+
+      if (!emailValid) {
+        emailError.classList.remove('hidden');
+        hasError = true;
+      } else {
+        emailError.classList.add('hidden');
+      }
+
+      if (hasError) return;
+
+      state.user.fullName = fullName;
+      state.user.firstName = fullName.split(/\s+/)[0];
+      state.user.email = email;
+      state.user.avatar = editingAvatar;
+      state.user.ageGroup = editingAgeGroup;
+      state.user.wellnessGoal = goalInput.value;
+
+      closeEditProfileSheet();
+      renderAll();
+      triggerToast('Profile updated successfully!', '✅');
     }
 
     function updateProfileGoalSlider(mins) {
