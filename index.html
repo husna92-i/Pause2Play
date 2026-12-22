@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -41,6 +41,10 @@
     };
   </script>
   <style>
+    :root {
+      --demo-speed: 1;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -100,7 +104,7 @@
       }
     }
 
-    /* Smooth micro-animations */
+    /* Smooth UI micro-animations */
     @keyframes floatBob {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
@@ -135,6 +139,174 @@
       border: 3px solid #6B4CE6;
       animation: ringPulse 2s infinite;
     }
+
+    /* ============================================================ */
+    /* PAUSE / SLOW-MOTION CONTROL FOR ALL SVG EXERCISE ANIMATIONS  */
+    /* ============================================================ */
+    .demo-paused *,
+    .demo-paused *::before,
+    .demo-paused *::after {
+      animation-play-state: paused !important;
+    }
+
+    /* Shared Exercise Demo Keyframes (scaled by --demo-speed) */
+    @keyframes standUp {
+      0%, 100% { transform: translateY(6px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes waterDrop {
+      0% { transform: translateY(0px); opacity: 0.9; }
+      100% { transform: translateY(22px); opacity: 0; }
+    }
+    @keyframes bottleTilt {
+      0%, 100% { transform: rotate(0deg) translate(0, 0); }
+      45%, 65% { transform: rotate(-42deg) translate(-6px, -8px); }
+    }
+    @keyframes waterDrain {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.32); }
+    }
+    @keyframes shoulderRoll {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(0, -5px); }
+      50% { transform: translate(-3px, -3px); }
+      75% { transform: translate(-2px, 2px); }
+    }
+    @keyframes neckTilt {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(-11deg); }
+      70% { transform: rotate(11deg); }
+    }
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes walkLegA {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(22deg); }
+    }
+    @keyframes walkLegB {
+      0%, 100% { transform: rotate(22deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    @keyframes walkBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes bgScroll {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-60px); }
+    }
+    @keyframes breatheRing {
+      0%, 100% { transform: scale(0.75); opacity: 0.35; }
+      50% { transform: scale(1.22); opacity: 0.9; }
+    }
+    @keyframes breatheChest {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes reachTall {
+      0%, 100% { transform: translateY(2px) scaleY(1); }
+      50% { transform: translateY(-5px) scaleY(1.05); }
+    }
+    @keyframes arrowUp {
+      0%, 100% { transform: translateY(4px); opacity: 0.5; }
+      50% { transform: translateY(-6px); opacity: 1; }
+    }
+    @keyframes spinalTwist {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      30% { transform: translateX(-6px) rotate(-6deg); }
+      70% { transform: translateX(6px) rotate(6deg); }
+    }
+    @keyframes wristFlex {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-28deg); }
+    }
+    @keyframes calfLean {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(7px); }
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-10px); }
+      50% { transform: translateX(12px); }
+      100% { transform: translateX(-10px); }
+    }
+    @keyframes notifFloat {
+      0% { transform: translateY(0px) scale(1); opacity: 0.95; }
+      100% { transform: translateY(-18px) scale(0.75); opacity: 0.15; }
+    }
+    @keyframes jackArmL {
+      0%, 100% { transform: rotate(15deg); }
+      50% { transform: rotate(-145deg); }
+    }
+    @keyframes jackArmR {
+      0%, 100% { transform: rotate(-15deg); }
+      50% { transform: rotate(145deg); }
+    }
+    @keyframes jackLegL {
+      0%, 100% { transform: rotate(2deg); }
+      50% { transform: rotate(26deg); }
+    }
+    @keyframes jackLegR {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(-26deg); }
+    }
+    @keyframes jackHop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes shadowPulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.25; }
+      50% { transform: scaleX(0.75); opacity: 0.12; }
+    }
+    @keyframes squatDown {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(17px); }
+    }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(1.4); opacity: 1; }
+    }
+    @keyframes rippleRing {
+      0% { transform: scale(0.5); opacity: 0.85; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    @keyframes eyeBlink {
+      0%, 42%, 58%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.1); }
+    }
+
+    /* Helper classes tied to --demo-speed */
+    .anim-stand { animation: standUp calc(2.6s * var(--demo-speed)) ease-in-out infinite; }
+    .anim-drop { animation: waterDrop calc(1.1s * var(--demo-speed)) linear infinite; }
+    .anim-bottle { animation: bottleTilt calc(2.6s * var(--demo-speed)) ease-in-out infinite; transform-origin: 120px 68px; }
+    .anim-drain { animation: waterDrain calc(2.6s * var(--demo-speed)) ease-in-out infinite; transform-origin: bottom; }
+    .anim-shoulder { animation: shoulderRoll calc(1.8s * var(--demo-speed)) ease-in-out infinite; }
+    .anim-neck { animation: neckTilt calc(3.2s * var(--demo-speed)) ease-in-out infinite; transform-origin: 140px 68px; }
+    .anim-spin { animation: spinSlow calc(2.8s * var(--demo-speed)) linear infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-leg-a { animation: walkLegA calc(0.95s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .anim-leg-b { animation: walkLegB calc(0.95s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .anim-walk-bob { animation: walkBob calc(0.48s * var(--demo-speed)) ease-in-out infinite; }
+    .anim-bg-scroll { animation: bgScroll calc(3s * var(--demo-speed)) linear infinite; }
+    .anim-breathe { animation: breatheRing calc(3.6s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-chest { animation: breatheChest calc(3.6s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-reach { animation: reachTall calc(2.6s * var(--demo-speed)) ease-in-out infinite; transform-origin: bottom; }
+    .anim-arrow-up { animation: arrowUp calc(1.6s * var(--demo-speed)) ease-in-out infinite; }
+    .anim-twist { animation: spinalTwist calc(2.8s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+    .anim-wrist { animation: wristFlex calc(2.2s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+    .anim-calf { animation: calfLean calc(2.2s * var(--demo-speed)) ease-in-out infinite; }
+    .anim-cloud { animation: cloudDrift calc(4.8s * var(--demo-speed)) ease-in-out infinite; }
+    .anim-notif { animation: notifFloat calc(2.4s * var(--demo-speed)) ease-out infinite; }
+    .anim-jack-al { animation: jackArmL calc(0.95s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .anim-jack-ar { animation: jackArmR calc(0.95s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .anim-jack-ll { animation: jackLegL calc(0.95s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .anim-jack-lr { animation: jackLegR calc(0.95s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .anim-jack-hop { animation: jackHop calc(0.95s * var(--demo-speed)) ease-in-out infinite; }
+    .anim-shadow { animation: shadowPulse calc(0.95s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-squat { animation: squatDown calc(2.2s * var(--demo-speed)) ease-in-out infinite; }
+    .anim-core { animation: corePulse calc(1.8s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-ripple { animation: rippleRing calc(2.6s * var(--demo-speed)) ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-blink { animation: eyeBlink calc(3.6s * var(--demo-speed)) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   </style>
 </head>
 <body class="select-none">
@@ -169,7 +341,7 @@
     </header>
 
     <!-- In-Phone Floating Toast Notification Banner -->
-    <div id="in-phone-toast" class="hidden absolute top-13 left-4 right-4 z-50 bg-textPrimary text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-pop">
+    <div id="in-phone-toast" class="hidden absolute top-14 left-4 right-4 z-50 bg-textPrimary text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-pop">
       <span id="toast-emoji" class="text-base shrink-0">✨</span>
       <span id="toast-text" class="flex-1 leading-snug">Notification</span>
     </div>
@@ -190,7 +362,7 @@
 
         <!-- SLIDE 1: Geometric Pastel Buddies -->
         <div data-onboard-slide="0" class="onboard-slide w-full flex flex-col items-center animate-pop">
-          <div class="w-72 h-64 rounded-[32px] bg-softLavender/80 flex items-center justify-center p-4 mb-6 shadow-2xs">
+          <div class="w-72 h-64 rounded-[32px] bg-softLavender/80 flex items-center justify-center p-4 mb-6 shadow-sm">
             <svg viewBox="0 0 280 230" class="w-full h-full animate-float">
               <!-- Yellow Star Character -->
               <g transform="translate(62, 76)">
@@ -241,14 +413,11 @@
 
         <!-- SLIDE 2: Happy Pastel Purple Cloud inside Soft Pink Blob -->
         <div data-onboard-slide="1" class="onboard-slide hidden w-full flex flex-col items-center animate-pop">
-          <div class="w-72 h-64 rounded-[32px] bg-pinkPastel/70 flex items-center justify-center p-4 mb-6 shadow-2xs">
+          <div class="w-72 h-64 rounded-[32px] bg-pinkPastel/70 flex items-center justify-center p-4 mb-6 shadow-sm">
             <svg viewBox="0 0 240 210" class="w-60 h-52 animate-float">
-              <!-- Organic Soft Pink Blob Backdrop -->
               <path d="M55 48 C90 22, 165 24, 195 62 C222 96, 212 158, 172 178 C130 198, 62 192, 38 152 C16 114, 22 72, 55 48 Z" fill="#FFC7DC" opacity="0.75"/>
-              <!-- Sparkle Lines -->
               <line x1="172" y1="38" x2="186" y2="24" stroke="#6B4CE6" stroke-width="4" stroke-linecap="round"/>
               <line x1="184" y1="54" x2="202" y2="46" stroke="#6B4CE6" stroke-width="4" stroke-linecap="round"/>
-              <!-- Happy Purple Cloud Mascot -->
               <path d="M68 144 H172 C192 144 206 129 206 111 C206 95 194 81 178 79 C174 55 153 37 128 37 C105 37 86 52 80 73 C60 75 44 91 44 111 C44 129 55 144 68 144 Z" fill="#9D85F6"/>
               <path d="M98 96 Q104 89 110 96" stroke="#1E1B2E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
               <path d="M134 96 Q140 89 146 96" stroke="#1E1B2E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
@@ -265,15 +434,12 @@
 
         <!-- SLIDE 3: Smiling Golden Sun inside Soft Sky-Blue Blob -->
         <div data-onboard-slide="2" class="onboard-slide hidden w-full flex flex-col items-center animate-pop">
-          <div class="w-72 h-64 rounded-[32px] bg-skyPastel/80 flex items-center justify-center p-4 mb-6 shadow-2xs">
+          <div class="w-72 h-64 rounded-[32px] bg-skyPastel/80 flex items-center justify-center p-4 mb-6 shadow-sm">
             <svg viewBox="0 0 240 210" class="w-60 h-52 animate-float">
-              <!-- Organic Sky-Blue Blob Backdrop -->
               <path d="M62 40 C106 18, 174 30, 198 72 C220 112, 204 166, 160 184 C116 202, 54 186, 36 144 C18 102, 24 60, 62 40 Z" fill="#C7E0FF" opacity="0.8"/>
-              <!-- Sunbeams -->
               <line x1="166" y1="36" x2="181" y2="21" stroke="#F5B82E" stroke-width="4.5" stroke-linecap="round"/>
               <line x1="181" y1="54" x2="201" y2="45" stroke="#F5B82E" stroke-width="4.5" stroke-linecap="round"/>
               <line x1="186" y1="76" x2="206" y2="76" stroke="#F5B82E" stroke-width="4.5" stroke-linecap="round"/>
-              <!-- Smiling Golden Sun Mascot -->
               <circle cx="120" cy="106" r="56" fill="#FFD147"/>
               <circle cx="120" cy="106" r="46" fill="#FFE078"/>
               <circle cx="103" cy="99" r="4.5" fill="#1E1B2E"/>
@@ -287,7 +453,7 @@
           </div>
           <h2 class="font-display text-2xl font-black text-textPrimary leading-tight mb-2">Real-World Physical Breaks</h2>
           <p class="text-sm text-textMuted font-medium max-w-[275px] leading-relaxed">
-            Swap endless scrolling for quick stretches, hydration, and campus walks to earn XP &amp; streaks.
+            Swap endless scrolling for quick stretches, hydration, and campus walks with guided visual demos to build active streaks &amp; badges.
           </p>
         </div>
       </div>
@@ -300,12 +466,10 @@
           <button onclick="setOnboardSlide(2)" class="w-2 h-2 rounded-full bg-textMuted/30 transition-all"></button>
         </div>
 
-        <!-- Slide 1 & 2 Primary CTA -->
         <button id="onboard-primary-cta" onclick="advanceOnboardSlide()" class="w-full py-3.5 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow-lg shadow-primary/30 transition active:scale-[0.98]">
           Get Started
         </button>
 
-        <!-- Slide 3 Dual CTAs -->
         <div id="onboard-final-ctas" class="hidden w-full space-y-2.5">
           <button onclick="showView('register')" class="w-full py-3.5 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow-lg shadow-primary/30 transition active:scale-[0.98]">
             Create Account
@@ -322,12 +486,12 @@
     <!-- ========================================================= -->
     <section id="view-login" class="hidden flex-1 flex flex-col justify-between px-6 pt-3 pb-8 bg-canvas overflow-y-auto phone-scroll">
       <div>
-        <button onclick="showView('onboarding')" class="w-9 h-9 rounded-full bg-white shadow-2xs flex items-center justify-center text-textPrimary font-bold mb-5">
+        <button onclick="showView('onboarding')" class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-textPrimary font-bold mb-5">
           ←
         </button>
 
         <div class="flex items-center gap-3 mb-2">
-          <div class="w-12 h-12 rounded-2xl bg-pinkPastel flex items-center justify-center shadow-2xs">
+          <div class="w-12 h-12 rounded-2xl bg-pinkPastel flex items-center justify-center shadow-sm">
             <svg viewBox="0 0 60 54" class="w-9 h-8">
               <path d="M30 48 C8 32, 3 12, 18 6 C26 3, 30 12, 30 12 C30 12, 34 3, 42 6 C57 12, 52 32, 30 48 Z" fill="#FF85B3"/>
               <circle cx="23" cy="21" r="2.2" fill="#1E1B2E"/>
@@ -345,13 +509,13 @@
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1.5">University Email</label>
             <input id="login-email-input" type="email" required placeholder="husna@student.iium.edu.my"
-              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
+              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-sm" />
           </div>
 
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1.5">Password</label>
             <input id="login-pass-input" type="password" required placeholder="••••••••"
-              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
+              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-sm" />
           </div>
 
           <button type="submit" class="w-full py-3.5 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow-lg shadow-primary/30 transition active:scale-[0.98]">
@@ -359,9 +523,8 @@
           </button>
         </form>
 
-        <!-- Clean Quick Fill Demo Student Button inside Form -->
         <div class="mt-4">
-          <button type="button" onclick="quickFillDemoStudent()" class="w-full py-3 rounded-full bg-mintPastel hover:brightness-97 text-mintAccent font-extrabold text-xs border border-emerald-200 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          <button type="button" onclick="quickFillDemoStudent()" class="w-full py-3 rounded-full bg-mintPastel hover:brightness-95 text-mintAccent font-extrabold text-xs border border-emerald-200 flex items-center justify-center gap-2 transition active:scale-[0.98]">
             <span>⚡</span> Quick Fill Demo Student (Husna)
           </button>
         </div>
@@ -378,7 +541,7 @@
     <!-- ========================================================= -->
     <section id="view-register" class="hidden flex-1 flex flex-col justify-between px-6 pt-3 pb-8 bg-canvas overflow-y-auto phone-scroll">
       <div>
-        <button onclick="showView('login')" class="w-9 h-9 rounded-full bg-white shadow-2xs flex items-center justify-center text-textPrimary font-bold mb-4">
+        <button onclick="showView('login')" class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-textPrimary font-bold mb-4">
           ←
         </button>
 
@@ -389,34 +552,27 @@
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1">Full Name</label>
             <input id="reg-name-input" type="text" required placeholder="Husna Humaira"
-              class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-sm" />
           </div>
 
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1">University Email</label>
             <input id="reg-email-input" type="email" required placeholder="husna@student.iium.edu.my"
-              class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-sm" />
           </div>
 
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1">Password</label>
             <input id="reg-pass-input" type="password" required placeholder="Create a password"
-              class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-2xs" />
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-sm font-semibold text-textPrimary focus:outline-none focus:border-primary shadow-sm" />
           </div>
 
-          <!-- Age Group Pill Selector -->
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1.5">Age Group</label>
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="selectAgePill('18–21', this)" class="age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 transition">
-                18–21
-              </button>
-              <button type="button" onclick="selectAgePill('22–25', this)" class="age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-primary text-white shadow-sm transition">
-                22–25
-              </button>
-              <button type="button" onclick="selectAgePill('26+', this)" class="age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 transition">
-                26+
-              </button>
+              <button type="button" onclick="selectAgePill('18–21', this)" class="age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 transition">18–21</button>
+              <button type="button" onclick="selectAgePill('22–25', this)" class="age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-primary text-white shadow-sm transition">22–25</button>
+              <button type="button" onclick="selectAgePill('26+', this)" class="age-pill-btn py-2.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 transition">26+</button>
             </div>
           </div>
 
@@ -443,30 +599,28 @@
           <p class="text-xs text-textMuted font-semibold">Tailor your screen-time limits &amp; physical breaks.</p>
         </div>
 
-        <!-- Primary Wellness Goal Cards -->
         <div class="mb-3.5">
           <label class="block text-[11px] font-extrabold uppercase tracking-wider text-textMuted mb-1.5">Primary Wellness Goal</label>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="selectWellnessGoal(this, 'Move More & Stay Active')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-primary text-left shadow-2xs transition">
+            <button type="button" onclick="selectWellnessGoal(this, 'Move More & Stay Active')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-primary text-left shadow-sm transition">
               <div class="text-lg mb-1">🏃‍♀️</div>
               <div class="text-xs font-extrabold text-textPrimary leading-tight">Move More &amp; Stay Active</div>
             </button>
-            <button type="button" onclick="selectWellnessGoal(this, 'Reduce Social Media Scrolling')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-transparent text-left shadow-2xs transition">
+            <button type="button" onclick="selectWellnessGoal(this, 'Reduce Social Media Scrolling')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-transparent text-left shadow-sm transition">
               <div class="text-lg mb-1">📵</div>
               <div class="text-xs font-extrabold text-textPrimary leading-tight">Reduce Social Media Scrolling</div>
             </button>
-            <button type="button" onclick="selectWellnessGoal(this, 'Improve Study Focus')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-transparent text-left shadow-2xs transition">
+            <button type="button" onclick="selectWellnessGoal(this, 'Improve Study Focus')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-transparent text-left shadow-sm transition">
               <div class="text-lg mb-1">📚</div>
               <div class="text-xs font-extrabold text-textPrimary leading-tight">Improve Study Focus</div>
             </button>
-            <button type="button" onclick="selectWellnessGoal(this, 'Better Posture & Hydration')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-transparent text-left shadow-2xs transition">
+            <button type="button" onclick="selectWellnessGoal(this, 'Better Posture & Hydration')" class="wellness-card p-3 rounded-[20px] bg-white border-2 border-transparent text-left shadow-sm transition">
               <div class="text-lg mb-1">💧</div>
               <div class="text-xs font-extrabold text-textPrimary leading-tight">Better Posture &amp; Hydration</div>
             </button>
           </div>
         </div>
 
-        <!-- Preferred Offline Challenges Chips -->
         <div class="mb-3.5">
           <label class="block text-[11px] font-extrabold uppercase tracking-wider text-textMuted mb-1.5">Preferred Offline Challenges</label>
           <div class="flex flex-wrap gap-1.5">
@@ -479,8 +633,7 @@
           </div>
         </div>
 
-        <!-- Daily Screen-Time Allowance Slider (1h to 6h, default 3h 00m) -->
-        <div class="rounded-[22px] bg-white p-3.5 mb-3 shadow-2xs border border-purple-50">
+        <div class="rounded-[22px] bg-white p-3.5 mb-3 shadow-sm border border-purple-50">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-xs font-extrabold text-textPrimary">Daily Screen-Time Allowance</span>
             <span id="goal-slider-label" class="px-2.5 py-0.5 rounded-full bg-softLavender text-primary text-xs font-extrabold">3h 00m</span>
@@ -488,13 +641,10 @@
           <input id="goal-allowance-slider" type="range" min="60" max="360" step="30" value="180" oninput="updateGoalSlider(this.value)"
             class="w-full accent-primary cursor-pointer" />
           <div class="flex justify-between text-[10px] font-bold text-textMuted mt-0.5">
-            <span>1h</span>
-            <span>3h</span>
-            <span>6h</span>
+            <span>1h</span><span>3h</span><span>6h</span>
           </div>
         </div>
 
-        <!-- Preferred Break Duration Pills -->
         <div>
           <label class="block text-[11px] font-extrabold uppercase tracking-wider text-textMuted mb-1.5">Preferred Break Duration</label>
           <div class="grid grid-cols-3 gap-2">
@@ -519,25 +669,24 @@
       <!-- TAB 1: HOME DASHBOARD                                   -->
       <!-- ======================================================= -->
       <section id="tab-home" class="main-tab flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-24 space-y-4">
-        <!-- Header -->
         <div class="flex items-center justify-between">
           <div>
             <h1 class="font-display text-xl font-black text-textPrimary">Hi, <span id="dash-greeting-name">Husna</span>! 👋</h1>
             <p class="text-xs font-semibold text-textMuted">Friday, Dec 11, 2026</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="openMoodCheckInFromHome()" class="px-3 py-2 rounded-full bg-yellowPastel text-yellowAccent text-xs font-extrabold shadow-2xs hover:brightness-97 transition">
+            <button onclick="openMoodCheckInFromHome()" class="px-3 py-2 rounded-full bg-yellowPastel text-yellowAccent text-xs font-extrabold shadow-sm hover:brightness-95 transition">
               😊 Mood
             </button>
-            <button onclick="openNotifDrawer()" class="relative w-10 h-10 rounded-full bg-white shadow-2xs border border-purple-50 flex items-center justify-center text-textPrimary hover:bg-softLavender/50 transition">
+            <button onclick="openNotifDrawer()" class="relative w-10 h-10 rounded-full bg-white shadow-sm border border-purple-50 flex items-center justify-center text-textPrimary hover:bg-softLavender/50 transition">
               <span class="text-base">🔔</span>
               <span id="notif-unread-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-pinkAccent text-white text-[10px] font-extrabold flex items-center justify-center">2</span>
             </button>
           </div>
         </div>
 
-        <!-- Gamification & Encouragement Banner with Smiling Pink Heart Mascot -->
-        <div class="rounded-[26px] bg-pinkPastel p-4 flex items-center gap-3.5 shadow-2xs">
+        <!-- Streak & Encouragement Banner (NO XP / LEVEL SYSTEM) -->
+        <div class="rounded-[26px] bg-pinkPastel p-4 flex items-center gap-3.5 shadow-sm">
           <div class="w-16 h-16 rounded-2xl bg-white/75 flex items-center justify-center shrink-0">
             <svg viewBox="0 0 80 72" class="w-14 h-12 animate-float">
               <path d="M40 64 C10 42, 4 16, 24 8 C35 4, 40 16, 40 16 C40 16, 45 4, 56 8 C76 16, 70 42, 40 64 Z" fill="#FF7CA8"/>
@@ -550,26 +699,27 @@
           </div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1.5 mb-1">
-              <span id="dash-level-pill" class="px-2.5 py-0.5 rounded-full bg-white text-pinkAccent text-[10px] font-extrabold">Level 4</span>
               <span id="dash-streak-pill" class="px-2.5 py-0.5 rounded-full bg-yellowPastel text-yellowAccent text-[10px] font-extrabold">🔥 6-Day Streak</span>
+              <span id="dash-done-pill" class="px-2.5 py-0.5 rounded-full bg-white text-pinkAccent text-[10px] font-extrabold">✅ 2 Breaks Done</span>
             </div>
             <p class="text-xs font-extrabold text-textPrimary leading-snug">
               You’re doing great! Keep balancing screen time with movement.
             </p>
+            <!-- Daily Active Break Progress (Replaces XP Progress Bar) -->
             <div class="mt-2">
               <div class="flex justify-between text-[10px] font-extrabold text-textPrimary/80 mb-0.5">
-                <span>XP Progress</span>
-                <span id="dash-xp-text">420 / 500 XP</span>
+                <span>Today's Active Breaks</span>
+                <span id="dash-breaks-goal-text">2 / 3 breaks completed</span>
               </div>
               <div class="w-full h-1.5 bg-white/80 rounded-full overflow-hidden">
-                <div id="dash-xp-bar" class="h-full bg-pinkAccent rounded-full transition-all duration-500" style="width: 84%"></div>
+                <div id="dash-breaks-goal-bar" class="h-full bg-pinkAccent rounded-full transition-all duration-500" style="width: 67%"></div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Daily Screen-Time Allowance Card -->
-        <div class="rounded-[26px] bg-white p-4 shadow-2xs border border-purple-50">
+        <div class="rounded-[26px] bg-white p-4 shadow-sm border border-purple-50">
           <div class="flex items-center justify-between mb-3">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-primary">Daily Screen-Time Allowance</span>
@@ -583,7 +733,6 @@
           </div>
 
           <div class="flex items-center gap-4">
-            <!-- Circular SVG Progress Ring -->
             <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
               <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="40" stroke="#EFEAFF" stroke-width="10" fill="none" />
@@ -612,28 +761,24 @@
           </div>
         </div>
 
-        <!-- Monitored Apps & Remaining Allowance (Grouped by FYP Categories) -->
+        <!-- Monitored Apps & Remaining Allowance -->
         <div>
           <div class="flex items-center justify-between mb-2.5">
             <h3 class="font-display text-base font-black text-textPrimary">Monitored Apps &amp; Remaining Allowance</h3>
             <button onclick="switchMainTab('apps')" class="text-xs font-extrabold text-primary hover:underline">Manage</button>
           </div>
-          <div id="dash-monitored-groups" class="space-y-3">
-            <!-- Rendered dynamically grouped by Social Media, Video Entertainment, Mobile Games -->
-          </div>
+          <div id="dash-monitored-groups" class="space-y-3"></div>
         </div>
 
         <!-- Completed Offline Challenges (Today) -->
         <div>
           <div class="flex items-center justify-between mb-2.5">
             <h3 class="font-display text-base font-black text-textPrimary">Completed Offline Challenges (Today)</h3>
-            <button onclick="openBreakOverlay('Distracting Apps')" class="px-3 py-1 rounded-full bg-primary text-white text-[11px] font-extrabold shadow-2xs hover:bg-primaryDark transition">
+            <button onclick="openBreakOverlay('Distracting Apps')" class="px-3 py-1 rounded-full bg-primary text-white text-[11px] font-extrabold shadow-sm hover:bg-primaryDark transition">
               + Start Break
             </button>
           </div>
-          <div id="dash-completed-today-list" class="space-y-2.5">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="dash-completed-today-list" class="space-y-2.5"></div>
         </div>
       </section>
 
@@ -651,7 +796,6 @@
           </button>
         </div>
 
-        <!-- Category Filter Tabs -->
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
           <button onclick="setAppsCategoryFilter('All', this)" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-primary text-white shrink-0">All</button>
           <button onclick="setAppsCategoryFilter('Social Media', this)" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 shrink-0">Social Media</button>
@@ -659,10 +803,7 @@
           <button onclick="setAppsCategoryFilter('Mobile Games', this)" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100 shrink-0">Games</button>
         </div>
 
-        <!-- Detailed Restriction Cards -->
-        <div id="apps-detailed-list" class="space-y-3">
-          <!-- Rendered dynamically -->
-        </div>
+        <div id="apps-detailed-list" class="space-y-3"></div>
       </section>
 
       <!-- ======================================================= -->
@@ -671,11 +812,10 @@
       <section id="tab-challenges" class="main-tab hidden flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-24 space-y-4">
         <div>
           <h1 class="font-display text-xl font-black text-textPrimary">Active Breaks &amp; Wellness</h1>
-          <p class="text-xs font-semibold text-textMuted">Real-world physical activities, mood &amp; streak logs</p>
+          <p class="text-xs font-semibold text-textMuted">Guided visual demos, mood check-ins &amp; streak logs</p>
         </div>
 
-        <!-- Segmented Pill Switcher -->
-        <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-white border border-purple-100 shadow-2xs">
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-white border border-purple-100 shadow-sm">
           <button onclick="switchChallengesSubView('offline', this)" class="chal-sub-pill py-2 rounded-full text-[11px] font-extrabold bg-primary text-white transition">
             Offline Challenges
           </button>
@@ -687,48 +827,46 @@
           </button>
         </div>
 
-        <!-- SUB-VIEW A: OFFLINE CHALLENGES -->
+        <!-- SUB-VIEW A: OFFLINE CHALLENGES WITH ANIMATED DEMOS -->
         <div id="subview-offline" class="space-y-3">
-          <!-- Duration Filter Pills -->
           <div class="flex items-center gap-2">
             <button onclick="setChallengeDurFilter('All', this)" class="dur-filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-primary text-white">All</button>
             <button onclick="setChallengeDurFilter(5, this)" class="dur-filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100">5 min</button>
             <button onclick="setChallengeDurFilter(10, this)" class="dur-filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100">10 min</button>
             <button onclick="setChallengeDurFilter(15, this)" class="dur-filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-textMuted border border-purple-100">15 min</button>
           </div>
-
-          <div id="offline-challenges-cards" class="space-y-3">
-            <!-- 6 FYP Physical Activities rendered here -->
-          </div>
+          <div id="offline-challenges-cards" class="space-y-3.5"></div>
         </div>
 
         <!-- SUB-VIEW B: MOOD CHECK-IN -->
         <div id="subview-mood" class="hidden space-y-4">
-          <div class="rounded-[26px] bg-white p-4 shadow-2xs border border-purple-50">
+          <div class="rounded-[26px] bg-white p-4 shadow-sm border border-purple-50">
             <h3 class="font-display text-base font-black text-textPrimary">How are you feeling right now?</h3>
             <p class="text-xs font-semibold text-textMuted mt-0.5 mb-3.5">Tap an emotion to log your mood and unlock a tailored break.</p>
 
-            <!-- 3x3 Pastel Emotion Grid -->
-            <div id="mood-3x3-grid" class="grid grid-cols-3 gap-2.5">
-              <!-- Rendered dynamically -->
-            </div>
+            <div id="mood-3x3-grid" class="grid grid-cols-3 gap-2.5"></div>
 
-            <!-- Personalized Mood Recommendation Box -->
-            <div id="mood-rec-card" class="hidden mt-4 p-3.5 rounded-[22px] bg-softLavender space-y-2.5 animate-pop">
+            <!-- Personalized Mood Recommendation Card with Mini-Animation Preview -->
+            <div id="mood-rec-card" class="hidden mt-4 p-3.5 rounded-[22px] bg-softLavender space-y-3 animate-pop">
               <div class="flex items-center gap-2">
                 <span id="mood-rec-emoji" class="text-xl">😊</span>
                 <p id="mood-rec-message" class="text-xs font-extrabold text-textPrimary leading-snug"></p>
               </div>
-              <button id="mood-rec-start-btn" class="w-full py-2.5 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-sm transition">
-                Start Recommended Break
-              </button>
+              <div id="mood-rec-preview" class="w-full h-28 rounded-[18px] overflow-hidden border border-white/80 shadow-sm cursor-pointer"></div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="mood-rec-demo-btn" class="py-2.5 rounded-full bg-white text-primary text-xs font-extrabold border border-purple-100 hover:brightness-95 transition">
+                  ▶ Watch Demo
+                </button>
+                <button id="mood-rec-start-btn" class="py-2.5 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-sm transition">
+                  Start Break
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- SUB-VIEW C: ACTIVITY HISTORY & DECEMBER 2026 CALENDAR -->
         <div id="subview-history" class="hidden space-y-4">
-          <!-- Monthly Summary Stats -->
           <div class="grid grid-cols-3 gap-2.5 text-center">
             <div class="rounded-[22px] bg-mintPastel p-3">
               <div id="hist-stat-completed" class="font-display text-lg font-black text-mintAccent">28</div>
@@ -744,8 +882,7 @@
             </div>
           </div>
 
-          <!-- December 2026 Interactive Calendar -->
-          <div class="rounded-[26px] bg-white p-4 shadow-2xs border border-purple-50">
+          <div class="rounded-[26px] bg-white p-4 shadow-sm border border-purple-50">
             <div class="flex items-center justify-between mb-3">
               <span class="font-display text-sm font-black text-textPrimary">December 2026</span>
               <span class="text-[11px] font-extrabold text-primary">● Active Streak Days</span>
@@ -753,17 +890,12 @@
             <div class="grid grid-cols-7 text-center text-[10px] font-extrabold text-textMuted mb-2">
               <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
             </div>
-            <div id="dec-2026-calendar" class="grid grid-cols-7 gap-y-1.5 text-center text-xs font-extrabold">
-              <!-- Rendered dynamically -->
-            </div>
+            <div id="dec-2026-calendar" class="grid grid-cols-7 gap-y-1.5 text-center text-xs font-extrabold"></div>
           </div>
 
-          <!-- Chronological History Feed -->
           <div>
             <h3 class="font-display text-sm font-black text-textPrimary mb-2">Completed Breaks Log</h3>
-            <div id="history-chronological-list" class="space-y-2.5">
-              <!-- Rendered dynamically -->
-            </div>
+            <div id="history-chronological-list" class="space-y-2.5"></div>
           </div>
         </div>
       </section>
@@ -772,7 +904,6 @@
       <!-- TAB 4: PROFILE TAB                                      -->
       <!-- ======================================================= -->
       <section id="tab-profile" class="main-tab hidden flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-24 space-y-4">
-        <!-- Profile Avatar & Header -->
         <div class="flex flex-col items-center text-center pt-1">
           <button type="button" onclick="openEditProfileSheet()" class="relative group mb-2.5 focus:outline-none" aria-label="Edit profile avatar">
             <div class="w-[88px] h-[88px] rounded-full bg-softLavender border-4 border-white shadow-md flex items-center justify-center text-4xl transition group-hover:scale-[1.03]">
@@ -796,19 +927,24 @@
           </button>
         </div>
 
-        <!-- Level 4 & XP Summary Card -->
-        <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50">
-          <div class="flex items-center justify-between mb-1.5">
-            <span id="prof-level-label" class="text-xs font-black text-textPrimary">Level 4 • Campus Mover</span>
-            <span id="prof-xp-label" class="text-xs font-extrabold text-primary">420 / 500 XP</span>
+        <!-- 3-Column Wellness Summary Card (Replaces Level & XP Card) -->
+        <div class="rounded-[24px] bg-white p-3.5 shadow-sm border border-purple-50 grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-2xl bg-mintPastel/80 py-2.5 px-1">
+            <div id="prof-stat-breaks" class="font-display text-lg font-black text-mintAccent">28</div>
+            <div class="text-[10px] font-extrabold text-textPrimary/80">Breaks Completed</div>
           </div>
-          <div class="w-full h-2 bg-softLavender rounded-full overflow-hidden">
-            <div id="prof-xp-bar" class="h-full bg-primary rounded-full transition-all duration-500" style="width: 84%"></div>
+          <div class="rounded-2xl bg-skyPastel/80 py-2.5 px-1">
+            <div id="prof-stat-mins" class="font-display text-lg font-black text-skyAccent">245m</div>
+            <div class="text-[10px] font-extrabold text-textPrimary/80">Active Time</div>
+          </div>
+          <div class="rounded-2xl bg-yellowPastel/80 py-2.5 px-1">
+            <div id="prof-stat-streak" class="font-display text-lg font-black text-yellowAccent">6 Days</div>
+            <div class="text-[10px] font-extrabold text-textPrimary/80">Current Streak</div>
           </div>
         </div>
 
         <!-- Earned Achievement Badges Grid -->
-        <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50">
+        <div class="rounded-[24px] bg-white p-4 shadow-sm border border-purple-50">
           <h3 class="font-display text-sm font-black text-textPrimary mb-2.5">Earned Achievement Badges</h3>
           <div class="grid grid-cols-4 gap-2 text-center">
             <div class="p-2 rounded-2xl bg-mintPastel">
@@ -831,7 +967,7 @@
         </div>
 
         <!-- Editable Daily Screen-Time Goal & Preferred Challenge Duration Controls -->
-        <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50 space-y-3.5">
+        <div class="rounded-[24px] bg-white p-4 shadow-sm border border-purple-50 space-y-3.5">
           <h3 class="font-display text-sm font-black text-textPrimary">Screen-Time &amp; Break Controls</h3>
 
           <div>
@@ -854,15 +990,12 @@
         </div>
 
         <!-- Activity Preferences Toggles -->
-        <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50 space-y-2.5">
+        <div class="rounded-[24px] bg-white p-4 shadow-sm border border-purple-50 space-y-2.5">
           <h3 class="font-display text-sm font-black text-textPrimary">Activity Preferences</h3>
-          <div id="prof-activity-toggles" class="space-y-2 text-xs">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="prof-activity-toggles" class="space-y-2 text-xs"></div>
         </div>
 
-        <!-- Log Out Button -->
-        <button onclick="logoutUser()" class="w-full py-3.5 rounded-full bg-pinkPastel hover:brightness-97 text-pinkAccent font-extrabold text-sm transition">
+        <button onclick="logoutUser()" class="w-full py-3.5 rounded-full bg-pinkPastel hover:brightness-95 text-pinkAccent font-extrabold text-sm transition">
           Log Out
         </button>
       </section>
@@ -871,19 +1004,19 @@
       <!-- PERSISTENT 4-TAB BOTTOM NAVIGATION BAR                  -->
       <!-- ======================================================= -->
       <nav class="absolute bottom-0 left-0 right-0 h-20 bg-white/95 backdrop-blur-md border-t border-purple-100 px-3 pb-3 pt-1.5 flex items-center justify-around z-20">
-        <button onclick="switchMainTab('home')" data-nav="home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-primary font-extrabold w-18">
+        <button onclick="switchMainTab('home')" data-nav="home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-primary font-extrabold w-20">
           <span class="text-lg leading-none">🏠</span>
           <span class="text-[11px]">Home</span>
         </button>
-        <button onclick="switchMainTab('apps')" data-nav="apps" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-textMuted font-bold w-18">
+        <button onclick="switchMainTab('apps')" data-nav="apps" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-textMuted font-bold w-20">
           <span class="text-lg leading-none">⏳</span>
           <span class="text-[11px]">Apps</span>
         </button>
-        <button onclick="switchMainTab('challenges')" data-nav="challenges" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-textMuted font-bold w-18">
+        <button onclick="switchMainTab('challenges')" data-nav="challenges" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-textMuted font-bold w-20">
           <span class="text-lg leading-none">🏃</span>
           <span class="text-[11px]">Challenges</span>
         </button>
-        <button onclick="switchMainTab('profile')" data-nav="profile" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-textMuted font-bold w-18">
+        <button onclick="switchMainTab('profile')" data-nav="profile" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-textMuted font-bold w-20">
           <span class="text-lg leading-none">👤</span>
           <span class="text-[11px]">Profile</span>
         </button>
@@ -891,12 +1024,69 @@
     </div>
 
     <!-- ========================================================= -->
+    <!-- FULL INTERACTIVE VISUAL DEMO PLAYER MODAL                 -->
+    <!-- ========================================================= -->
+    <div id="demo-player-modal" onclick="if(event.target===this) closeDemoModal()" class="hidden absolute inset-0 z-50 bg-textPrimary/45 backdrop-blur-sm flex flex-col justify-end">
+      <div class="bg-white rounded-t-[32px] p-5 max-h-[88%] overflow-y-auto phone-scroll shadow-2xl animate-sheet space-y-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span id="demo-modal-badge" class="px-2.5 py-0.5 rounded-full bg-softLavender text-primary text-[10px] font-extrabold">5 min • Visual Guide</span>
+            <h3 id="demo-modal-title" class="font-display text-lg font-black text-textPrimary mt-1">Hydration &amp; Posture Reset</h3>
+          </div>
+          <button onclick="closeDemoModal()" class="w-8 h-8 rounded-full bg-canvas text-textPrimary font-extrabold text-xs shrink-0">✕</button>
+        </div>
+
+        <!-- Animated SVG Stage (~210px height) -->
+        <div class="relative rounded-[24px] overflow-hidden border border-purple-100 shadow-sm">
+          <div id="demo-modal-stage" class="w-full h-[210px] flex items-center justify-center bg-mintPastel"></div>
+          <span id="demo-modal-step-badge" class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/90 text-textPrimary text-[10px] font-extrabold shadow-sm">
+            Step 1 of 3
+          </span>
+          <!-- Auto-advance progress bar -->
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/60">
+            <div id="demo-modal-progress" class="h-full bg-primary transition-all duration-100" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Current Step Instruction & Form Tip -->
+        <div class="rounded-[20px] bg-canvas p-3.5 border border-purple-50">
+          <p id="demo-modal-instruction" class="text-xs font-extrabold text-textPrimary leading-snug"></p>
+          <p id="demo-modal-tip" class="text-[11px] font-semibold text-primary mt-1 flex items-start gap-1.5"></p>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button onclick="stepDemoModal(-1)" class="w-8 h-8 rounded-full bg-canvas hover:bg-softLavender text-textPrimary text-sm font-black">‹</button>
+            <button id="demo-modal-play-btn" onclick="toggleDemoModalPlay()" class="px-3.5 h-8 rounded-full bg-primary text-white text-[11px] font-extrabold shadow-sm">
+              ⏸ Pause
+            </button>
+            <button onclick="stepDemoModal(1)" class="w-8 h-8 rounded-full bg-canvas hover:bg-softLavender text-textPrimary text-sm font-black">›</button>
+          </div>
+          <button id="demo-modal-speed-btn" onclick="toggleDemoSpeed()" class="px-3 h-8 rounded-full bg-softLavender text-primary text-[11px] font-extrabold">
+            1x Speed
+          </button>
+        </div>
+
+        <!-- 3-Step Jump Pills -->
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="jumpDemoModalStep(0)" id="demo-pill-0" class="py-2 rounded-full text-[11px] font-extrabold bg-primary text-white transition">Step 1</button>
+          <button onclick="jumpDemoModalStep(1)" id="demo-pill-1" class="py-2 rounded-full text-[11px] font-extrabold bg-canvas text-textMuted transition">Step 2</button>
+          <button onclick="jumpDemoModalStep(2)" id="demo-pill-2" class="py-2 rounded-full text-[11px] font-extrabold bg-canvas text-textMuted transition">Step 3</button>
+        </div>
+
+        <button id="demo-modal-start-cta" onclick="launchChallengeFromDemoModal()" class="w-full py-3.5 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-lg shadow-primary/25 transition active:scale-[0.98]">
+          Start Challenge Timer
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
     <!-- FULL-SCREEN BREAK RESTRICTION OVERLAY (INSIDE PHONE)      -->
     <!-- ========================================================= -->
-    <div id="break-restriction-overlay" class="hidden absolute inset-0 z-40 bg-canvas flex flex-col justify-between px-5 pt-12 pb-7 overflow-y-auto phone-scroll animate-pop">
-      <!-- Red/Coral Lock Shield Badge -->
+    <div id="break-restriction-overlay" class="hidden absolute inset-0 z-40 bg-canvas flex flex-col justify-between px-5 pt-11 pb-6 overflow-y-auto phone-scroll animate-pop">
       <div>
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center justify-between mb-2.5">
           <span class="px-3 py-1 rounded-full bg-pinkPastel text-pinkAccent text-[11px] font-extrabold flex items-center gap-1.5">
             <span>🛡️</span> App Restriction Active
           </span>
@@ -904,42 +1094,58 @@
         </div>
 
         <!-- Blocked App Notice Card -->
-        <div class="rounded-[26px] bg-white p-4 text-center shadow-2xs border border-rose-100 mb-3.5">
-          <div class="w-14 h-14 mx-auto mb-2 rounded-2xl bg-pinkPastel text-pinkAccent flex items-center justify-center text-2xl shadow-2xs">
+        <div class="rounded-[24px] bg-white p-3.5 text-center shadow-sm border border-rose-100 mb-3">
+          <div class="w-11 h-11 mx-auto mb-1.5 rounded-2xl bg-pinkPastel text-pinkAccent flex items-center justify-center text-xl shadow-sm">
             🔒
           </div>
-          <h2 id="overlay-blocked-headline" class="font-display text-lg font-black text-textPrimary">YouTube Limit Reached • 60m / 60m</h2>
-          <p class="text-xs text-textMuted font-semibold mt-1 leading-relaxed">
-            Time to pause scrolling! Complete the physical break below to earn XP and unlock a 15-minute mindful allowance.
+          <h2 id="overlay-blocked-headline" class="font-display text-base font-black text-textPrimary">YouTube Limit Reached • 60m / 60m</h2>
+          <p class="text-[11px] text-textMuted font-semibold mt-0.5 leading-snug">
+            Follow the visual guide below to complete your physical break and unlock a 15-minute mindful allowance.
           </p>
         </div>
 
-        <!-- Recommended Physical Challenge Card with Shuffle -->
-        <div id="overlay-challenge-card" class="rounded-[24px] bg-mintPastel p-4 mb-3.5">
-          <div class="flex items-center justify-between mb-1.5">
+        <!-- Recommended Physical Challenge Card with Live Animated Visual Demo -->
+        <div id="overlay-challenge-card" class="rounded-[24px] bg-mintPastel p-3.5 mb-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
             <span id="overlay-chal-meta" class="px-2.5 py-0.5 rounded-full bg-white text-mintAccent text-[10px] font-extrabold">
-              5 min • +30 XP
+              5 min • Hydration &amp; Stretch
             </span>
-            <button onclick="shuffleOverlayChallenge()" class="px-2.5 py-1 rounded-full bg-white/85 hover:bg-white text-textPrimary text-[11px] font-extrabold transition">
-              🔀 Shuffle Activity
+            <button onclick="shuffleOverlayChallenge()" class="px-2.5 py-1 rounded-full bg-white/85 hover:bg-white text-textPrimary text-[10px] font-extrabold transition">
+              🔀 Shuffle
             </button>
           </div>
-          <h3 id="overlay-chal-title" class="font-display text-base font-black text-textPrimary">Hydration &amp; Posture Reset</h3>
-          <p id="overlay-chal-desc" class="text-xs font-semibold text-textPrimary/80 mt-0.5 leading-snug">
-            Drink a full glass of water and perform shoulder &amp; neck rolls away from your desk.
-          </p>
+
+          <h3 id="overlay-chal-title" class="font-display text-sm font-black text-textPrimary leading-tight">Hydration &amp; Posture Reset</h3>
+
+          <!-- Compact Embedded Live Animated SVG Stage (146px tall) -->
+          <div class="relative rounded-[18px] overflow-hidden border border-white/80 shadow-sm bg-white/60">
+            <div id="overlay-demo-stage" class="w-full h-[146px] flex items-center justify-center"></div>
+            <div class="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                <button onclick="jumpOverlayDemoStep(0)" id="ov-step-0" class="w-6 h-6 rounded-full text-[10px] font-extrabold bg-primary text-white shadow-sm">1</button>
+                <button onclick="jumpOverlayDemoStep(1)" id="ov-step-1" class="w-6 h-6 rounded-full text-[10px] font-extrabold bg-white/90 text-textMuted shadow-sm">2</button>
+                <button onclick="jumpOverlayDemoStep(2)" id="ov-step-2" class="w-6 h-6 rounded-full text-[10px] font-extrabold bg-white/90 text-textMuted shadow-sm">3</button>
+              </div>
+              <div class="flex items-center gap-1">
+                <button id="ov-play-btn" onclick="toggleOverlayDemoPlay()" class="px-2 h-6 rounded-full bg-white/90 text-textPrimary text-[10px] font-extrabold shadow-sm">⏸</button>
+                <button id="ov-speed-btn" onclick="toggleDemoSpeed()" class="px-2 h-6 rounded-full bg-white/90 text-primary text-[10px] font-extrabold shadow-sm">1x</button>
+              </div>
+            </div>
+          </div>
+
+          <p id="overlay-chal-cue" class="text-[11px] font-bold text-textPrimary/90 bg-white/70 rounded-xl px-2.5 py-1.5 leading-snug"></p>
         </div>
 
         <!-- Interactive Live Circular Countdown Timer -->
-        <div class="rounded-[24px] bg-white p-4 text-center shadow-2xs border border-purple-50">
-          <div class="relative w-32 h-32 mx-auto mb-3 flex items-center justify-center timer-pulse">
-            <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120">
+        <div class="rounded-[24px] bg-white p-3.5 text-center shadow-sm border border-purple-50">
+          <div class="relative w-28 h-28 mx-auto mb-2.5 flex items-center justify-center timer-pulse">
+            <svg class="w-28 h-28 -rotate-90" viewBox="0 0 120 120">
               <circle cx="60" cy="60" r="52" stroke="#EFEAFF" stroke-width="9" fill="#FFFFFF" />
               <circle id="overlay-timer-ring" cx="60" cy="60" r="52" stroke="#6B4CE6" stroke-width="9" stroke-linecap="round" fill="none"
                 stroke-dasharray="326.7" stroke-dashoffset="0" class="transition-all duration-500" />
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span id="overlay-timer-clock" class="font-display text-2xl font-black text-textPrimary">05:00</span>
+              <span id="overlay-timer-clock" class="font-display text-xl font-black text-textPrimary">05:00</span>
               <span id="overlay-timer-state" class="text-[10px] font-extrabold text-primary">Ready</span>
             </div>
           </div>
@@ -948,15 +1154,14 @@
             <button id="overlay-start-pause-btn" onclick="toggleOverlayCountdown()" class="py-2.5 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-sm transition">
               ▶ Start Break Timer
             </button>
-            <button onclick="completeOverlayBreakNow()" class="py-2.5 rounded-full bg-mintPastel hover:brightness-96 text-mintAccent text-xs font-extrabold transition">
+            <button onclick="completeOverlayBreakNow()" class="py-2.5 rounded-full bg-mintPastel hover:brightness-95 text-mintAccent text-xs font-extrabold transition">
               ✅ Complete Now
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Secondary Mindful Check Option -->
-      <div class="mt-3 text-center">
+      <div class="mt-2.5 text-center">
         <button onclick="grantMindfulFiveMinutes()" class="text-xs font-bold text-textMuted hover:text-primary underline">
           Need 5 More Minutes? (Mindful Check)
         </button>
@@ -966,22 +1171,20 @@
     <!-- ========================================================= -->
     <!-- IN-PHONE SLIDE-OVER DRAWER: NOTIFICATION CENTER           -->
     <!-- ========================================================= -->
-    <div id="notif-drawer-backdrop" class="hidden absolute inset-0 z-50 bg-textPrimary/40 backdrop-blur-xs flex flex-col justify-end">
+    <div id="notif-drawer-backdrop" class="hidden absolute inset-0 z-50 bg-textPrimary/40 backdrop-blur-sm flex flex-col justify-end">
       <div class="bg-canvas rounded-t-[32px] p-5 max-h-[75%] flex flex-col shadow-2xl animate-sheet">
         <div class="flex items-center justify-between mb-3">
           <h3 class="font-display text-base font-black text-textPrimary">Notifications &amp; Alerts</h3>
-          <button onclick="closeNotifDrawer()" class="w-8 h-8 rounded-full bg-white text-textPrimary font-extrabold text-xs shadow-2xs">✕</button>
+          <button onclick="closeNotifDrawer()" class="w-8 h-8 rounded-full bg-white text-textPrimary font-extrabold text-xs shadow-sm">✕</button>
         </div>
-        <div id="notif-drawer-items" class="flex-1 overflow-y-auto phone-scroll space-y-2.5 pr-1">
-          <!-- Rendered dynamically -->
-        </div>
+        <div id="notif-drawer-items" class="flex-1 overflow-y-auto phone-scroll space-y-2.5 pr-1"></div>
       </div>
     </div>
 
     <!-- ========================================================= -->
     <!-- IN-PHONE BOTTOM-SHEET MODAL: ADD RESTRICTED APP           -->
     <!-- ========================================================= -->
-    <div id="add-app-sheet-backdrop" class="hidden absolute inset-0 z-50 bg-textPrimary/40 backdrop-blur-xs flex flex-col justify-end">
+    <div id="add-app-sheet-backdrop" class="hidden absolute inset-0 z-50 bg-textPrimary/40 backdrop-blur-sm flex flex-col justify-end">
       <div class="bg-white rounded-t-[32px] p-5 shadow-2xl animate-sheet">
         <div class="flex items-center justify-between mb-3">
           <h3 class="font-display text-base font-black text-textPrimary">Add Restricted App</h3>
@@ -1018,7 +1221,7 @@
     <!-- ========================================================= -->
     <!-- IN-PHONE BOTTOM-SHEET MODAL: EDIT PROFILE                 -->
     <!-- ========================================================= -->
-    <div id="edit-profile-sheet-backdrop" onclick="if (event.target === this) closeEditProfileSheet()" class="hidden absolute inset-0 z-50 bg-textPrimary/40 backdrop-blur-xs flex flex-col justify-end">
+    <div id="edit-profile-sheet-backdrop" onclick="if (event.target === this) closeEditProfileSheet()" class="hidden absolute inset-0 z-50 bg-textPrimary/40 backdrop-blur-sm flex flex-col justify-end">
       <div class="bg-white rounded-t-[32px] p-5 max-h-[85%] overflow-y-auto phone-scroll shadow-2xl animate-sheet">
         <div class="flex items-center justify-between mb-3.5">
           <h3 class="font-display text-base font-black text-textPrimary">Edit Profile</h3>
@@ -1026,7 +1229,6 @@
         </div>
 
         <form onsubmit="saveProfileChanges(event)" class="space-y-3.5" novalidate>
-          <!-- Profile Avatar Picker -->
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-2">Profile Avatar</label>
             <div id="edit-prof-avatar-grid" class="grid grid-cols-4 gap-2.5 justify-items-center">
@@ -1041,7 +1243,6 @@
             </div>
           </div>
 
-          <!-- Full Name -->
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1">Full Name</label>
             <input id="edit-prof-name" type="text" required placeholder="Enter your full name"
@@ -1049,7 +1250,6 @@
             <p id="edit-prof-name-error" class="hidden text-[11px] font-bold text-pinkAccent mt-1">Please enter your full name.</p>
           </div>
 
-          <!-- Email Address -->
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1">Email Address</label>
             <input id="edit-prof-email" type="email" required placeholder="name@example.com"
@@ -1057,7 +1257,6 @@
             <p id="edit-prof-email-error" class="hidden text-[11px] font-bold text-pinkAccent mt-1">Please enter a valid email address.</p>
           </div>
 
-          <!-- Age Group -->
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1.5">Age Group</label>
             <div class="grid grid-cols-4 gap-2">
@@ -1068,7 +1267,6 @@
             </div>
           </div>
 
-          <!-- Primary Wellness Goal -->
           <div>
             <label class="block text-xs font-bold text-textPrimary mb-1">Primary Wellness Goal</label>
             <select id="edit-prof-goal" class="w-full px-3.5 py-3 rounded-2xl bg-canvas border border-purple-100 text-xs font-bold text-textPrimary focus:outline-none focus:border-primary">
@@ -1079,9 +1277,8 @@
             </select>
           </div>
 
-          <!-- Footer Buttons -->
           <div class="grid grid-cols-2 gap-2.5 pt-1">
-            <button type="button" onclick="closeEditProfileSheet()" class="w-full py-3 rounded-full bg-canvas text-textMuted text-xs font-extrabold transition hover:brightness-97">
+            <button type="button" onclick="closeEditProfileSheet()" class="w-full py-3 rounded-full bg-canvas text-textMuted text-xs font-extrabold transition hover:brightness-95">
               Cancel
             </button>
             <button type="submit" class="w-full py-3 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-md transition active:scale-[0.98]">
@@ -1095,7 +1292,7 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- INTERACTIVE APPLICATION LOGIC                             -->
+  <!-- INTERACTIVE APPLICATION LOGIC & SVG VISUAL DEMO ENGINE    -->
   <!-- ========================================================= -->
   <script>
     const state = {
@@ -1108,10 +1305,9 @@
         ageGroup: '18–25',
         wellnessGoal: 'Move More & Stay Active',
         preferredChallenges: ['Stretching', 'Drinking Water', 'Campus Walk'],
-        dailyAllowanceMins: 180, // 3h 00m
+        dailyAllowanceMins: 180,
         preferredBreakDur: 10,
-        xp: 420,
-        level: 4,
+        dailyBreaksGoal: 3,
         streak: 6,
         totalBreaksCompleted: 28,
         totalBreakMinutes: 245,
@@ -1123,81 +1319,129 @@
         { id: 'mlbb', name: 'Mobile Legends', category: 'Mobile Games', icon: '🎮', pillBg: 'bg-skyPastel', usedMins: 30, limitMins: 45, active: true },
       ],
       completedToday: [
-        { id: 'ct1', title: 'Morning Hydration & Stretch', duration: 5, time: '09:30 AM', xp: 30, icon: '💧', bg: 'bg-mintPastel' },
-        { id: 'ct2', title: 'Post-Lecture Corridor Walk', duration: 10, time: '01:15 PM', xp: 50, icon: '🚶‍♀️', bg: 'bg-skyPastel' },
+        { id: 'ct1', title: 'Morning Hydration & Stretch', duration: 5, time: '09:30 AM', icon: '💧', bg: 'bg-mintPastel' },
+        { id: 'ct2', title: 'Post-Lecture Corridor Walk', duration: 10, time: '01:15 PM', icon: '🚶‍♀️', bg: 'bg-skyPastel' },
       ],
       offlineChallenges: [
         {
           id: 'oc1',
           title: 'Hydration & Posture Reset',
           duration: 5,
-          xp: 30,
           tag: 'Hydration & Stretch',
           bg: 'bg-mintPastel',
           accent: 'text-mintAccent',
           icon: '💧',
           desc: 'Drink a full glass of water and perform slow neck & shoulder rolls away from your desk.',
-          steps: ['Stand up and walk to refill your water bottle.', 'Drink 250ml of water slowly.', 'Perform 10 backward shoulder rolls and gentle neck stretches.']
+          steps: [
+            'Stand up and walk to refill your water bottle.',
+            'Drink 250ml of water slowly.',
+            'Perform 10 backward shoulder rolls and gentle neck stretches.'
+          ],
+          formTips: [
+            'Push gently through your heels to stand upright before walking.',
+            'Take calm, steady sips while keeping your shoulders relaxed.',
+            'Keep your spine tall; glide shoulders up, back, and down smoothly.'
+          ]
         },
         {
           id: 'oc2',
           title: 'Corridor / Building Walk',
           duration: 5,
-          xp: 35,
           tag: 'Light Movement',
           bg: 'bg-skyPastel',
           accent: 'text-skyAccent',
           icon: '🏢',
           desc: 'Step outside your study room and take a brisk walk along the hallway or stairs.',
-          steps: ['Leave your phone on your desk.', 'Walk briskly along the corridor or climb one flight of stairs.', 'Take 5 deep breaths before sitting back down.']
+          steps: [
+            'Leave your phone on your desk.',
+            'Walk briskly along the corridor or climb one flight of stairs.',
+            'Take 5 deep breaths before sitting back down.'
+          ],
+          formTips: [
+            'Flip your phone face-down so notifications do not pull you back.',
+            'Swing your arms naturally and keep your gaze forward along the hall.',
+            'Inhale through your nose for 4s, exhale slowly for 4s.'
+          ]
         },
         {
           id: 'oc3',
           title: 'Desk & Full-Body Stretch',
           duration: 10,
-          xp: 50,
           tag: 'Flexibility',
           bg: 'bg-yellowPastel',
           accent: 'text-yellowAccent',
           icon: '🧘',
           desc: 'Loosen tight back, hip, and wrist muscles after long laptop or smartphone sessions.',
-          steps: ['Reach arms overhead and hold for 20 seconds.', 'Do a seated or standing spinal twist on both sides.', 'Stretch wrists and calves for 30 seconds each.']
+          steps: [
+            'Reach arms overhead and hold for 20 seconds.',
+            'Do a seated or standing spinal twist on both sides.',
+            'Stretch wrists and calves for 30 seconds each.'
+          ],
+          formTips: [
+            'Interlock fingers and lengthen your torso without shrugging your neck.',
+            'Keep hips facing forward while twisting smoothly from your mid-back.',
+            'Pull fingers gently back for wrists; keep the back heel flat for calves.'
+          ]
         },
         {
           id: 'oc4',
           title: 'Campus Walk',
           duration: 10,
-          xp: 55,
           tag: 'Outdoor Movement',
           bg: 'bg-pinkPastel',
           accent: 'text-pinkAccent',
           icon: '🚶‍♀️',
           desc: 'Take an energizing outdoor loop around your hostel or faculty courtyard.',
-          steps: ['Step outside into fresh air.', 'Walk at a steady pace for 10 minutes.', 'Notice your surroundings without checking notifications.']
+          steps: [
+            'Step outside into fresh air.',
+            'Walk at a steady pace for 10 minutes.',
+            'Notice your surroundings without checking notifications.'
+          ],
+          formTips: [
+            'Pause for a moment to feel the breeze and relax your shoulders.',
+            'Keep shoulders back, stride smoothly, and maintain a brisk rhythm.',
+            'Leave devices tucked away to give your eyes a true digital reset.'
+          ]
         },
         {
           id: 'oc5',
           title: 'Short Cardio & Core Routine',
           duration: 15,
-          xp: 75,
           tag: 'Active Exercise',
           bg: 'bg-softLavender',
           accent: 'text-primary',
           icon: '💪',
           desc: 'Boost blood circulation with jumping jacks, bodyweight squats, and plank holds.',
-          steps: ['45 seconds of jumping jacks.', '15 bodyweight squats + 10 lunges.', '30-second plank hold — repeat 3 rounds.']
+          steps: [
+            '45 seconds of jumping jacks.',
+            '15 bodyweight squats + 10 lunges.',
+            '30-second plank hold — repeat 3 rounds.'
+          ],
+          formTips: [
+            'Land softly on the balls of your feet with knees slightly bent.',
+            'Keep chest lifted, push hips back, and keep knees behind your toes.',
+            'Brace your core to keep a straight line from head through heels.'
+          ]
         },
         {
           id: 'oc6',
           title: 'Outdoor Nature Exploration',
           duration: 15,
-          xp: 80,
           tag: 'Outdoor Exploration',
           bg: 'bg-mintPastel',
           accent: 'text-mintAccent',
           icon: '🌳',
           desc: 'Walk toward a green park or lakeside spot on campus to refresh your eyes and mind.',
-          steps: ['Head toward the nearest trees, garden, or lakeside path.', 'Walk unplugged for 15 minutes.', 'Look at distant greenery to relax eye strain.']
+          steps: [
+            'Head toward the nearest trees, garden, or lakeside path.',
+            'Walk unplugged for 15 minutes.',
+            'Look at distant greenery to relax eye strain.'
+          ],
+          formTips: [
+            'Follow shaded walkways and take relaxed, unhurried steps.',
+            'Focus on natural sounds and steady breathing while unplugged.',
+            'Apply the 20-20-20 rule: gaze at greenery 6m+ away to ease eye strain.'
+          ]
         }
       ],
       moods: [
@@ -1212,10 +1456,10 @@
         { name: 'Grateful', emoji: '🥰', bg: 'bg-mintPastel', challengeId: 'oc6', text: 'Celebrate today with an Outdoor Nature Exploration.' },
       ],
       historyLogs: [
-        { id: 'hl1', title: 'Post-Lecture Corridor Walk', category: 'Light Movement', duration: '10 min', date: 'Dec 11, 2026 • 01:15 PM', xp: 50, icon: '🚶‍♀️', bg: 'bg-skyPastel' },
-        { id: 'hl2', title: 'Morning Hydration & Posture Reset', category: 'Hydration & Stretch', duration: '5 min', date: 'Dec 11, 2026 • 09:30 AM', xp: 30, icon: '💧', bg: 'bg-mintPastel' },
-        { id: 'hl3', title: 'Outdoor Nature Exploration', category: 'Outdoor Exploration', duration: '15 min', date: 'Dec 10, 2026 • 05:20 PM', xp: 80, icon: '🌳', bg: 'bg-mintPastel' },
-        { id: 'hl4', title: 'Desk & Full-Body Stretch', category: 'Flexibility', duration: '10 min', date: 'Dec 9, 2026 • 04:10 PM', xp: 50, icon: '🧘', bg: 'bg-yellowPastel' },
+        { id: 'hl1', title: 'Post-Lecture Corridor Walk', category: 'Light Movement', duration: '10 min', date: 'Dec 11, 2026 • 01:15 PM', icon: '🚶‍♀️', bg: 'bg-skyPastel' },
+        { id: 'hl2', title: 'Morning Hydration & Posture Reset', category: 'Hydration & Stretch', duration: '5 min', date: 'Dec 11, 2026 • 09:30 AM', icon: '💧', bg: 'bg-mintPastel' },
+        { id: 'hl3', title: 'Outdoor Nature Exploration', category: 'Outdoor Exploration', duration: '15 min', date: 'Dec 10, 2026 • 05:20 PM', icon: '🌳', bg: 'bg-mintPastel' },
+        { id: 'hl4', title: 'Desk & Full-Body Stretch', category: 'Flexibility', duration: '10 min', date: 'Dec 9, 2026 • 04:10 PM', icon: '🧘', bg: 'bg-yellowPastel' },
       ],
       notifications: [
         { id: 'n1', title: 'YouTube Approaching Limit (87%)', desc: 'Only 8 minutes remaining before Pause2Play starts an active break.', time: '4m ago', icon: '⚠️', unread: true },
@@ -1225,9 +1469,20 @@
       streakDaysDec2026: [1, 3, 5, 6, 7, 8, 9, 10, 11],
       appsCatFilter: 'All',
       chalDurFilter: 'All',
+      demoSpeed: 1, // 1 = 1x, 2 = 0.5x slow motion
+      demoModal: {
+        challengeId: 'oc1',
+        stepIndex: 0,
+        playing: true,
+        progress: 0,
+        timerId: null,
+      },
       overlay: {
         blockedAppName: 'YouTube',
         challengeIndex: 0,
+        demoStep: 0,
+        demoPlaying: true,
+        demoTimerId: null,
         totalSeconds: 300,
         remainingSeconds: 300,
         running: false,
@@ -1235,14 +1490,541 @@
       }
     };
 
-    // Temporary editing state for Edit Profile bottom sheet
     let editingAvatar = state.user.avatar;
     let editingAgeGroup = state.user.ageGroup;
+
+    // =========================================================
+    // BESPOKE 3-PHASE ANIMATED SVG EXERCISE DEMONSTRATIONS
+    // =========================================================
+    function getChallengeDemoSVG(challengeId, stepIndex) {
+      const s = stepIndex % 3;
+
+      // OC1: Hydration & Posture Reset (Mint)
+      if (challengeId === 'oc1') {
+        if (s === 0) return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#E2F6EC"/>
+            <!-- Floor -->
+            <line x1="20" y1="126" x2="260" y2="126" stroke="#109E62" stroke-width="2.5" stroke-opacity="0.25" stroke-linecap="round"/>
+            <!-- Chair -->
+            <rect x="64" y="96" width="32" height="6" rx="3" fill="#B5E5CF"/>
+            <line x1="68" y1="102" x2="68" y2="126" stroke="#85CFAF" stroke-width="4" stroke-linecap="round"/>
+            <line x1="92" y1="102" x2="92" y2="126" stroke="#85CFAF" stroke-width="4" stroke-linecap="round"/>
+            <line x1="66" y1="68" x2="66" y2="96" stroke="#85CFAF" stroke-width="5" stroke-linecap="round"/>
+            <!-- Water Dispenser -->
+            <rect x="196" y="42" width="42" height="84" rx="10" fill="#FFFFFF" stroke="#109E62" stroke-width="2" stroke-opacity="0.3"/>
+            <rect x="206" y="24" width="22" height="22" rx="6" fill="#7AB6FF" opacity="0.65"/>
+            <rect x="208" y="66" width="18" height="24" rx="4" fill="#E3F0FF"/>
+            <!-- Falling droplet -->
+            <circle cx="217" cy="68" r="3" fill="#2E7CF6" class="anim-drop"/>
+            <!-- Upward Arrow -->
+            <path d="M138 66 L138 40 M132 47 L138 40 L144 47" stroke="#109E62" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" class="anim-arrow-up"/>
+            <!-- Standing Character -->
+            <g class="anim-stand">
+              <circle cx="106" cy="48" r="14" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+              <circle cx="102" cy="46" r="1.8" fill="#1E1B2E"/><circle cx="110" cy="46" r="1.8" fill="#1E1B2E"/>
+              <path d="M103 52 Q106 55 109 52" stroke="#1E1B2E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <rect x="93" y="64" width="26" height="36" rx="11" fill="#109E62"/>
+              <line x1="99" y1="100" x2="96" y2="124" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round"/>
+              <line x1="113" y1="100" x2="116" y2="124" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round"/>
+              <!-- Arm holding bottle -->
+              <line x1="117" y1="74" x2="148" y2="74" stroke="#109E62" stroke-width="7" stroke-linecap="round"/>
+              <rect x="148" y="64" width="12" height="20" rx="4" fill="#7AB6FF" stroke="#2E7CF6" stroke-width="1.5"/>
+            </g>
+            <rect x="78" y="130" width="124" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#109E62">Stand upright &amp; refill</text>
+          </svg>`;
+        if (s === 1) return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#E2F6EC"/>
+            <!-- Sparkle bubbles -->
+            <circle cx="94" cy="44" r="4" fill="#7AB6FF" opacity="0.7" class="anim-drop"/>
+            <circle cx="192" cy="38" r="3" fill="#2E7CF6" opacity="0.6" class="anim-arrow-up"/>
+            <!-- Character Upper Body -->
+            <circle cx="148" cy="54" r="22" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2.2"/>
+            <path d="M139 50 Q143 46 147 50" stroke="#1E1B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M153 50 Q157 46 161 50" stroke="#1E1B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="144" cy="62" r="3.5" fill="#FF9EBB" opacity="0.6"/>
+            <path d="M130 82 C130 74, 166 74, 166 82 L172 126 L124 126 Z" fill="#109E62"/>
+            <!-- Tilting Water Glass -->
+            <g class="anim-bottle">
+              <rect x="96" y="48" width="24" height="36" rx="5" fill="#FFFFFF" fill-opacity="0.8" stroke="#2E7CF6" stroke-width="2.2"/>
+              <rect x="99" y="59" width="18" height="22" rx="3" fill="#7AB6FF" class="anim-drain"/>
+            </g>
+            <!-- Hydration check halo -->
+            <circle cx="196" cy="86" r="18" fill="#FFFFFF" opacity="0.9"/>
+            <path d="M196 74 C196 74 186 86 186 91 A10 10 0 0 0 206 91 C206 86 196 74 196 74 Z" fill="#2E7CF6"/>
+            <rect x="86" y="130" width="108" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#109E62">Sip 250ml steadily</text>
+          </svg>`;
+        return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#E2F6EC"/>
+            <!-- Spine alignment guide -->
+            <line x1="140" y1="22" x2="140" y2="124" stroke="#109E62" stroke-width="2" stroke-dasharray="4 4" opacity="0.5"/>
+            <!-- Rotating Shoulder Arrows -->
+            <g class="anim-spin">
+              <circle cx="96" cy="82" r="14" fill="none" stroke="#109E62" stroke-width="2.5" stroke-dasharray="22 10"/>
+            </g>
+            <g class="anim-spin">
+              <circle cx="184" cy="82" r="14" fill="none" stroke="#109E62" stroke-width="2.5" stroke-dasharray="22 10"/>
+            </g>
+            <!-- Torso -->
+            <rect x="114" y="76" width="52" height="50" rx="18" fill="#109E62"/>
+            <!-- Shoulders bobbing -->
+            <circle cx="114" cy="82" r="9" fill="#0E8855" class="anim-shoulder"/>
+            <circle cx="166" cy="82" r="9" fill="#0E8855" class="anim-shoulder"/>
+            <!-- Tilting Head -->
+            <g class="anim-neck">
+              <circle cx="140" cy="48" r="20" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2.2"/>
+              <path d="M132 45 Q136 42 139 45" stroke="#1E1B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M141 45 Q144 42 148 45" stroke="#1E1B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M135 55 Q140 59 145 55" stroke="#1E1B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+            <rect x="64" y="130" width="152" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#109E62">10× backward rolls &amp; neck tilt</text>
+          </svg>`;
+      }
+
+      // OC2: Corridor / Building Walk (Sky)
+      if (challengeId === 'oc2') {
+        if (s === 0) return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#E3F0FF"/>
+            <!-- Desk -->
+            <rect x="44" y="92" width="84" height="8" rx="4" fill="#9FC5FA"/>
+            <line x1="54" y1="100" x2="54" y2="128" stroke="#7AB6FF" stroke-width="5" stroke-linecap="round"/>
+            <line x1="118" y1="100" x2="118" y2="128" stroke="#7AB6FF" stroke-width="5" stroke-linecap="round"/>
+            <!-- Resting Phone -->
+            <rect x="68" y="82" width="34" height="10" rx="4" fill="#1E1B2E"/>
+            <circle cx="85" cy="70" r="10" fill="#EFEAFF" class="anim-breathe"/>
+            <text x="85" y="73" text-anchor="middle" font-size="9" font-weight="900" fill="#6B4CE6">Zz</text>
+            <!-- Walking Away Character -->
+            <g class="anim-walk-bob">
+              <circle cx="192" cy="46" r="14" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+              <circle cx="196" cy="45" r="1.8" fill="#1E1B2E"/>
+              <rect x="180" y="62" width="24" height="36" rx="10" fill="#2E7CF6"/>
+              <line x1="186" y1="98" x2="180" y2="124" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" class="anim-leg-a"/>
+              <line x1="198" y1="98" x2="204" y2="124" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" class="anim-leg-b"/>
+            </g>
+            <!-- Forward Arrow -->
+            <path d="M138 66 L162 66 M155 60 L162 66 L155 72" stroke="#2E7CF6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="78" y="130" width="124" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#2E7CF6">Phone rests on desk</text>
+          </svg>`;
+        if (s === 1) return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#E3F0FF"/>
+            <!-- Scrolling Hallway Doors -->
+            <g class="anim-bg-scroll" opacity="0.6">
+              <rect x="30" y="34" width="32" height="72" rx="6" fill="#C2DCFF"/>
+              <rect x="96" y="34" width="32" height="72" rx="6" fill="#C2DCFF"/>
+              <rect x="162" y="34" width="32" height="72" rx="6" fill="#C2DCFF"/>
+              <rect x="228" y="34" width="32" height="72" rx="6" fill="#C2DCFF"/>
+            </g>
+            <!-- Stairs / Floor Line -->
+            <path d="M20 122 L150 122 L175 106 L210 106 L235 90 L265 90" stroke="#2E7CF6" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Brisk Walking Character -->
+            <g class="anim-walk-bob">
+              <circle cx="132" cy="44" r="14" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+              <circle cx="137" cy="42" r="1.8" fill="#1E1B2E"/>
+              <rect x="120" y="60" width="24" height="36" rx="10" fill="#2E7CF6"/>
+              <line x1="126" y1="96" x2="118" y2="120" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" class="anim-leg-a"/>
+              <line x1="138" y1="96" x2="146" y2="120" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" class="anim-leg-b"/>
+              <line x1="132" y1="68" x2="150" y2="82" stroke="#1B5EC9" stroke-width="5" stroke-linecap="round" class="anim-leg-b"/>
+            </g>
+            <rect x="64" y="130" width="152" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#2E7CF6">Brisk walk or 1 flight of stairs</text>
+          </svg>`;
+        return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#E3F0FF"/>
+            <!-- Expanding Breathing Halo -->
+            <circle cx="140" cy="70" r="46" fill="#7AB6FF" opacity="0.35" class="anim-breathe"/>
+            <circle cx="140" cy="70" r="32" fill="#FFFFFF" opacity="0.65" class="anim-breathe"/>
+            <!-- Window Outline -->
+            <rect x="200" y="24" width="54" height="66" rx="10" fill="#FFFFFF" stroke="#9FC5FA" stroke-width="2.5"/>
+            <line x1="227" y1="24" x2="227" y2="90" stroke="#E3F0FF" stroke-width="3"/>
+            <!-- Calm Breathing Character -->
+            <circle cx="140" cy="46" r="15" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+            <path d="M133 44 Q136 41 139 44" stroke="#1E1B2E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M141 44 Q144 41 147 44" stroke="#1E1B2E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <rect x="122" y="64" width="36" height="44" rx="15" fill="#2E7CF6" class="anim-chest"/>
+            <text x="72" y="68" font-size="10" font-weight="800" fill="#2E7CF6">Inhale</text>
+            <text x="68" y="84" font-size="10" font-weight="800" fill="#6F6A85">→ Exhale</text>
+            <rect x="78" y="130" width="124" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#2E7CF6">5 slow deep breaths</text>
+          </svg>`;
+      }
+
+      // OC3: Desk & Full-Body Stretch (Yellow)
+      if (challengeId === 'oc3') {
+        if (s === 0) return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#FFF3D1"/>
+            <!-- Dual Upward Stretch Arrows -->
+            <path d="M84 80 L84 36 M78 44 L84 36 L90 44" stroke="#D98A16" stroke-width="3" fill="none" stroke-linecap="round" class="anim-arrow-up"/>
+            <path d="M196 80 L196 36 M190 44 L196 36 L202 44" stroke="#D98A16" stroke-width="3" fill="none" stroke-linecap="round" class="anim-arrow-up"/>
+            <!-- Character Reaching Tall -->
+            <g class="anim-reach">
+              <circle cx="140" cy="48" r="14" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+              <path d="M135 51 Q140 55 145 51" stroke="#1E1B2E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <rect x="125" y="64" width="30" height="36" rx="12" fill="#D98A16"/>
+              <line x1="127" y1="68" x2="132" y2="24" stroke="#D98A16" stroke-width="7" stroke-linecap="round"/>
+              <line x1="153" y1="68" x2="148" y2="24" stroke="#D98A16" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="140" cy="22" r="5" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="1.5"/>
+              <line x1="132" y1="100" x2="130" y2="124" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round"/>
+              <line x1="148" y1="100" x2="150" y2="124" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <rect x="74" y="130" width="132" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#D98A16">Reach tall • Hold 20s</text>
+          </svg>`;
+        if (s === 1) return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#FFF3D1"/>
+            <!-- Curved Rotation Arrow -->
+            <path d="M96 96 Q140 112 184 96" stroke="#D98A16" stroke-width="3" fill="none" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <!-- Fixed Hips & Legs -->
+            <line x1="132" y1="98" x2="128" y2="124" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round"/>
+            <line x1="148" y1="98" x2="152" y2="124" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round"/>
+            <!-- Twisting Upper Body -->
+            <g class="anim-twist">
+              <rect x="122" y="62" width="36" height="36" rx="12" fill="#D98A16"/>
+              <line x1="100" y1="74" x2="180" y2="74" stroke="#B6700F" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="140" cy="44" r="14" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+              <circle cx="136" cy="42" r="1.8" fill="#1E1B2E"/><circle cx="144" cy="42" r="1.8" fill="#1E1B2E"/>
+            </g>
+            <rect x="74" y="130" width="132" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#D98A16">Twist slowly both sides</text>
+          </svg>`;
+        return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#FFF3D1"/>
+            <!-- Dual Panel Divider -->
+            <line x1="140" y1="16" x2="140" y2="122" stroke="#D98A16" stroke-width="2" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+            <!-- Left Panel: Wrist Stretch -->
+            <text x="70" y="28" text-anchor="middle" font-size="9" font-weight="800" fill="#D98A16">Wrist Flex</text>
+            <rect x="34" y="76" width="38" height="12" rx="6" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="1.8"/>
+            <rect x="70" y="64" width="24" height="10" rx="5" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="1.8" class="anim-wrist"/>
+            <path d="M84 48 L74 58" stroke="#D98A16" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Right Panel: Calf Stretch -->
+            <text x="210" y="28" text-anchor="middle" font-size="9" font-weight="800" fill="#D98A16">Calf Lunge</text>
+            <line x1="158" y1="118" x2="262" y2="118" stroke="#D98A16" stroke-width="2.5" stroke-opacity="0.35"/>
+            <g class="anim-calf">
+              <circle cx="222" cy="48" r="10" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="1.8"/>
+              <line x1="216" y1="58" x2="200" y2="86" stroke="#D98A16" stroke-width="10" stroke-linecap="round"/>
+              <line x1="200" y1="86" x2="174" y2="116" stroke="#1E1B2E" stroke-width="5" stroke-linecap="round"/>
+              <line x1="200" y1="86" x2="226" y2="116" stroke="#1E1B2E" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <!-- Heel flat indicator dot -->
+            <circle cx="174" cy="118" r="4" fill="#109E62"/>
+            <rect x="64" y="130" width="152" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#D98A16">Wrists &amp; calves • 30s each</text>
+          </svg>`;
+      }
+
+      // OC4: Campus Walk (Pink)
+      if (challengeId === 'oc4') {
+        if (s === 0) return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#FFE3EC"/>
+            <!-- Sun & Cloud -->
+            <circle cx="224" cy="36" r="18" fill="#FFD147"/>
+            <g class="anim-cloud">
+              <ellipse cx="164" cy="34" rx="22" ry="10" fill="#FFFFFF"/>
+              <circle cx="158" cy="28" r="9" fill="#FFFFFF"/>
+            </g>
+            <!-- Campus Doorway -->
+            <rect x="44" y="34" width="54" height="90" rx="14" fill="#FFFFFF" stroke="#E5487B" stroke-width="2.5"/>
+            <rect x="52" y="42" width="38" height="82" rx="10" fill="#FFD1E1"/>
+            <!-- Character Stepping Out -->
+            <g class="anim-walk-bob">
+              <circle cx="148" cy="48" r="14" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+              <circle cx="153" cy="46" r="1.8" fill="#1E1B2E"/>
+              <rect x="136" y="64" width="24" height="36" rx="10" fill="#E5487B"/>
+              <line x1="142" y1="100" x2="136" y2="124" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" class="anim-leg-a"/>
+              <line x1="154" y1="100" x2="160" y2="124" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" class="anim-leg-b"/>
+            </g>
+            <rect x="92" y="130" width="96" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#E5487B">Head outdoors</text>
+          </svg>`;
+        if (s === 1) return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#FFE3EC"/>
+            <!-- Parallax Trees -->
+            <g class="anim-bg-scroll">
+              <rect x="54" y="66" width="8" height="46" fill="#C9966E"/>
+              <circle cx="58" cy="56" r="18" fill="#6ED9AD"/>
+              <rect x="206" y="62" width="8" height="50" fill="#C9966E"/>
+              <circle cx="210" cy="52" r="20" fill="#6ED9AD"/>
+              <rect x="266" y="70" width="6" height="42" fill="#C9966E"/>
+              <circle cx="269" cy="60" r="14" fill="#6ED9AD"/>
+            </g>
+            <!-- Courtyard Path -->
+            <line x1="10" y1="120" x2="270" y2="120" stroke="#E5487B" stroke-width="4" stroke-opacity="0.25" stroke-linecap="round"/>
+            <g class="anim-walk-bob">
+              <circle cx="136" cy="44" r="14" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+              <circle cx="141" cy="42" r="1.8" fill="#1E1B2E"/>
+              <rect x="124" y="60" width="24" height="36" rx="10" fill="#E5487B"/>
+              <line x1="130" y1="96" x2="122" y2="118" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" class="anim-leg-a"/>
+              <line x1="142" y1="96" x2="150" y2="118" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" class="anim-leg-b"/>
+            </g>
+            <rect x="78" y="130" width="124" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#E5487B">Steady 10-min pace</text>
+          </svg>`;
+        return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#FFE3EC"/>
+            <!-- Floating Muted Notification Icons fading away -->
+            <g class="anim-notif">
+              <circle cx="88" cy="56" r="12" fill="#FFFFFF"/>
+              <text x="88" y="60" text-anchor="middle" font-size="11">🔕</text>
+            </g>
+            <g class="anim-notif" style="animation-delay: 0.7s;">
+              <circle cx="198" cy="52" r="12" fill="#FFFFFF"/>
+              <text x="198" y="56" text-anchor="middle" font-size="11">📵</text>
+            </g>
+            <!-- Happy Unplugged Character -->
+            <circle cx="140" cy="48" r="16" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+            <path d="M133 46 Q136 42 139 46" stroke="#1E1B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M141 46 Q144 42 147 46" stroke="#1E1B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M134 54 Q140 60 146 54" stroke="#1E1B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <rect x="122" y="66" width="36" height="46" rx="14" fill="#E5487B"/>
+            <rect x="86" y="130" width="108" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#E5487B">Stay screen-free</text>
+          </svg>`;
+      }
+
+      // OC5: Short Cardio & Core Routine (Lavender)
+      if (challengeId === 'oc5') {
+        if (s === 0) return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#EFEAFF"/>
+            <!-- Shrinking Floor Shadow -->
+            <ellipse cx="140" cy="122" rx="30" ry="6" fill="#6B4CE6" class="anim-shadow"/>
+            <!-- Jumping Jack Character -->
+            <g class="anim-jack-hop">
+              <circle cx="140" cy="36" r="13" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+              <path d="M136 39 Q140 43 144 39" stroke="#1E1B2E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <rect x="127" y="51" width="26" height="34" rx="11" fill="#6B4CE6"/>
+              <line x1="127" y1="56" x2="108" y2="80" stroke="#6B4CE6" stroke-width="7" stroke-linecap="round" class="anim-jack-al"/>
+              <line x1="153" y1="56" x2="172" y2="80" stroke="#6B4CE6" stroke-width="7" stroke-linecap="round" class="anim-jack-ar"/>
+              <line x1="133" y1="84" x2="128" y2="116" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" class="anim-jack-ll"/>
+              <line x1="147" y1="84" x2="152" y2="116" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" class="anim-jack-lr"/>
+            </g>
+            <rect x="78" y="130" width="124" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#6B4CE6">45s Jumping Jacks</text>
+          </svg>`;
+        if (s === 1) return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#EFEAFF"/>
+            <!-- Depth Reference Line -->
+            <line x1="56" y1="92" x2="224" y2="92" stroke="#6B4CE6" stroke-width="2" stroke-dasharray="4 4" opacity="0.45"/>
+            <text x="206" y="42" text-anchor="middle" font-size="9" font-weight="800" fill="#6B4CE6">15 Squats</text>
+            <text x="206" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#6F6A85">+ 10 Lunges</text>
+            <!-- Fixed Feet -->
+            <line x1="126" y1="120" x2="146" y2="120" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round"/>
+            <!-- Squatting Upper Body -->
+            <g class="anim-squat">
+              <circle cx="134" cy="36" r="13" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+              <rect x="120" y="50" width="24" height="34" rx="10" fill="#6B4CE6"/>
+              <line x1="138" y1="58" x2="168" y2="58" stroke="#5739CF" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <rect x="68" y="130" width="144" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#6B4CE6">Chest up • Knees aligned</text>
+          </svg>`;
+        return `
+          <svg viewBox="0 0 280 150" class="w-full h-full">
+            <rect width="280" height="150" fill="#EFEAFF"/>
+            <!-- Mint Yoga Mat -->
+            <rect x="34" y="108" width="212" height="10" rx="5" fill="#6ED9AD"/>
+            <!-- Alignment Dashed Line -->
+            <line x1="62" y1="74" x2="218" y2="104" stroke="#6B4CE6" stroke-width="2" stroke-dasharray="5 4" opacity="0.7"/>
+            <!-- Plank Pose Character -->
+            <circle cx="72" cy="70" r="11" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+            <line x1="84" y1="78" x2="196" y2="100" stroke="#6B4CE6" stroke-width="14" stroke-linecap="round"/>
+            <!-- Support Arms & Toes -->
+            <line x1="94" y1="80" x2="94" y2="108" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round"/>
+            <line x1="196" y1="100" x2="212" y2="108" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round"/>
+            <!-- Pulsing Core Indicator Dot -->
+            <circle cx="144" cy="90" r="6" fill="#FF9EBB" class="anim-core"/>
+            <rect x="64" y="130" width="152" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+            <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#6B4CE6">Flat back • Hold 30s (×3)</text>
+          </svg>`;
+      }
+
+      // OC6: Outdoor Nature Exploration (Mint)
+      if (s === 0) return `
+        <svg viewBox="0 0 280 150" class="w-full h-full">
+          <rect width="280" height="150" fill="#E2F6EC"/>
+          <!-- Shimmering Lake & Ripple -->
+          <ellipse cx="206" cy="100" rx="46" ry="18" fill="#7AB6FF" opacity="0.55"/>
+          <ellipse cx="206" cy="100" rx="18" ry="6" fill="none" stroke="#FFFFFF" stroke-width="2" class="anim-ripple"/>
+          <!-- Tree -->
+          <rect x="172" y="48" width="8" height="38" fill="#C9966E"/>
+          <circle cx="176" cy="40" r="18" fill="#109E62" opacity="0.85"/>
+          <!-- Guiding Path -->
+          <path d="M24 124 Q100 94 164 104" stroke="#109E62" stroke-width="4" stroke-opacity="0.25" fill="none" stroke-dasharray="8 6"/>
+          <!-- Walking Character -->
+          <g class="anim-walk-bob">
+            <circle cx="88" cy="48" r="13" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+            <rect x="76" y="62" width="24" height="34" rx="10" fill="#109E62"/>
+            <line x1="82" y1="96" x2="76" y2="118" stroke="#1E1B2E" stroke-width="5" stroke-linecap="round" class="anim-leg-a"/>
+            <line x1="94" y1="96" x2="100" y2="118" stroke="#1E1B2E" stroke-width="5" stroke-linecap="round" class="anim-leg-b"/>
+          </g>
+          <rect x="76" y="130" width="128" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+          <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#109E62">Find greenery or water</text>
+        </svg>`;
+      if (s === 1) return `
+        <svg viewBox="0 0 280 150" class="w-full h-full">
+          <rect width="280" height="150" fill="#E2F6EC"/>
+          <!-- Warm Sun Arc -->
+          <path d="M40 70 Q140 12 240 70" stroke="#FFD147" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+          <circle cx="140" cy="40" r="14" fill="#FFD147"/>
+          <!-- Park Bench -->
+          <rect x="188" y="88" width="44" height="6" rx="3" fill="#C9966E"/>
+          <line x1="194" y1="94" x2="194" y2="116" stroke="#A6744E" stroke-width="4"/>
+          <line x1="226" y1="94" x2="226" y2="116" stroke="#A6744E" stroke-width="4"/>
+          <!-- Unplugged Stroll -->
+          <g class="anim-walk-bob">
+            <circle cx="106" cy="48" r="13" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+            <rect x="94" y="62" width="24" height="34" rx="10" fill="#109E62"/>
+            <line x1="100" y1="96" x2="94" y2="118" stroke="#1E1B2E" stroke-width="5" stroke-linecap="round" class="anim-leg-a"/>
+            <line x1="112" y1="96" x2="118" y2="118" stroke="#1E1B2E" stroke-width="5" stroke-linecap="round" class="anim-leg-b"/>
+          </g>
+          <rect x="74" y="130" width="132" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+          <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#109E62">Unplugged 15-min stroll</text>
+        </svg>`;
+      return `
+        <svg viewBox="0 0 280 150" class="w-full h-full">
+          <rect width="280" height="150" fill="#E2F6EC"/>
+          <!-- Side-profile head with relaxing blink -->
+          <circle cx="72" cy="64" r="24" fill="#FFD1A9" stroke="#1E1B2E" stroke-width="2"/>
+          <ellipse cx="82" cy="60" rx="4" ry="4" fill="#1E1B2E" class="anim-blink"/>
+          <path d="M78 73 Q84 76 89 72" stroke="#1E1B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Distant Sightline -->
+          <line x1="94" y1="60" x2="196" y2="54" stroke="#109E62" stroke-width="2" stroke-dasharray="5 5"/>
+          <text x="144" y="46" text-anchor="middle" font-size="8.5" font-weight="800" fill="#109E62">Distant Focus • 6m+</text>
+          <!-- Distant Greenery -->
+          <rect x="218" y="64" width="10" height="44" fill="#C9966E"/>
+          <circle cx="223" cy="52" r="24" fill="#109E62"/>
+          <circle cx="204" cy="62" r="14" fill="#6ED9AD"/>
+          <rect x="86" y="130" width="108" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+          <text x="140" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#109E62">Relax eye strain</text>
+        </svg>`;
+    }
+
+    function applyDemoSpeedCSS() {
+      document.documentElement.style.setProperty('--demo-speed', String(state.demoSpeed));
+      const label = state.demoSpeed === 1 ? '1x Speed' : '0.5x Slow';
+      const shortLabel = state.demoSpeed === 1 ? '1x' : '0.5x';
+      const mb = document.getElementById('demo-modal-speed-btn');
+      const ob = document.getElementById('ov-speed-btn');
+      if (mb) mb.textContent = label;
+      if (ob) ob.textContent = shortLabel;
+    }
+
+    function toggleDemoSpeed() {
+      state.demoSpeed = state.demoSpeed === 1 ? 2 : 1;
+      applyDemoSpeedCSS();
+      triggerToast(`Animation speed: ${state.demoSpeed === 1 ? '1x Normal' : '0.5x Slow Motion'}`, '🎞️');
+    }
+
+    // =========================================================
+    // FULL INTERACTIVE DEMO PLAYER MODAL CONTROLS
+    // =========================================================
+    function openDemoModal(challengeId) {
+      const ch = state.offlineChallenges.find(c => c.id === challengeId);
+      if (!ch) return;
+
+      clearInterval(state.demoModal.timerId);
+      state.demoModal.challengeId = challengeId;
+      state.demoModal.stepIndex = 0;
+      state.demoModal.playing = true;
+      state.demoModal.progress = 0;
+
+      document.getElementById('demo-modal-badge').textContent = `${ch.duration} min • ${ch.tag}`;
+      document.getElementById('demo-modal-title').textContent = ch.title;
+      document.getElementById('demo-modal-play-btn').textContent = '⏸ Pause';
+
+      renderDemoModalFrame();
+      document.getElementById('demo-player-modal').classList.remove('hidden');
+
+      state.demoModal.timerId = setInterval(() => {
+        if (!state.demoModal.playing) return;
+        const stepMs = state.demoSpeed === 1 ? 3500 : 7000;
+        state.demoModal.progress += (100 / (stepMs / 100));
+        if (state.demoModal.progress >= 100) {
+          state.demoModal.progress = 0;
+          state.demoModal.stepIndex = (state.demoModal.stepIndex + 1) % 3;
+          renderDemoModalFrame();
+        } else {
+          document.getElementById('demo-modal-progress').style.width = `${state.demoModal.progress}%`;
+        }
+      }, 100);
+    }
+
+    function renderDemoModalFrame() {
+      const ch = state.offlineChallenges.find(c => c.id === state.demoModal.challengeId);
+      if (!ch) return;
+      const s = state.demoModal.stepIndex;
+
+      const stage = document.getElementById('demo-modal-stage');
+      stage.className = `w-full h-[210px] flex items-center justify-center ${ch.bg} ${state.demoModal.playing ? '' : 'demo-paused'}`;
+      stage.innerHTML = getChallengeDemoSVG(ch.id, s);
+
+      document.getElementById('demo-modal-step-badge').textContent = `Step ${s + 1} of 3`;
+      document.getElementById('demo-modal-instruction').textContent = `${s + 1}. ${ch.steps[s]}`;
+      document.getElementById('demo-modal-tip').innerHTML = `<span>💡</span><span>${ch.formTips[s]}</span>`;
+      document.getElementById('demo-modal-progress').style.width = `${state.demoModal.progress}%`;
+
+      [0, 1, 2].forEach(i => {
+        const pill = document.getElementById(`demo-pill-${i}`);
+        if (pill) {
+          pill.className = i === s
+            ? 'py-2 rounded-full text-[11px] font-extrabold bg-primary text-white transition'
+            : 'py-2 rounded-full text-[11px] font-extrabold bg-canvas text-textMuted transition';
+        }
+      });
+    }
+
+    function toggleDemoModalPlay() {
+      state.demoModal.playing = !state.demoModal.playing;
+      document.getElementById('demo-modal-play-btn').textContent = state.demoModal.playing ? '⏸ Pause' : '▶ Play';
+      document.getElementById('demo-modal-stage').classList.toggle('demo-paused', !state.demoModal.playing);
+    }
+
+    function stepDemoModal(delta) {
+      state.demoModal.stepIndex = (state.demoModal.stepIndex + delta + 3) % 3;
+      state.demoModal.progress = 0;
+      renderDemoModalFrame();
+    }
+
+    function jumpDemoModalStep(idx) {
+      state.demoModal.stepIndex = idx;
+      state.demoModal.progress = 0;
+      renderDemoModalFrame();
+    }
+
+    function closeDemoModal() {
+      clearInterval(state.demoModal.timerId);
+      state.demoModal.timerId = null;
+      document.getElementById('demo-player-modal').classList.add('hidden');
+    }
+
+    function launchChallengeFromDemoModal() {
+      const id = state.demoModal.challengeId;
+      closeDemoModal();
+      startSpecificChallengeInOverlay(id);
+    }
 
     // =========================================================
     // TOP-LEVEL VIEW & TAB SWITCHING
     // =========================================================
     function showView(viewKey) {
+      closeDemoModal();
+      closeBreakOverlay();
+
       ['view-onboarding', 'view-login', 'view-register', 'view-goals', 'main-app-view'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
@@ -1305,9 +2087,7 @@
     }
 
     function advanceOnboardSlide() {
-      if (state.onboardIndex < 2) {
-        setOnboardSlide(state.onboardIndex + 1);
-      }
+      if (state.onboardIndex < 2) setOnboardSlide(state.onboardIndex + 1);
     }
 
     // =========================================================
@@ -1415,14 +2195,16 @@
 
     function renderHomeDashboard() {
       document.getElementById('dash-greeting-name').textContent = state.user.firstName;
-      document.getElementById('dash-level-pill').textContent = `Level ${state.user.level}`;
       document.getElementById('dash-streak-pill').textContent = `🔥 ${state.user.streak}-Day Streak`;
+      document.getElementById('dash-done-pill').textContent = `✅ ${state.completedToday.length} Breaks Done`;
 
-      const xpInLevel = state.user.xp % 500;
-      document.getElementById('dash-xp-text').textContent = `${xpInLevel} / 500 XP`;
-      document.getElementById('dash-xp-bar').style.width = `${Math.min(100, Math.round((xpInLevel / 500) * 100))}%`;
+      // Daily Active Break Progress (No XP/Level)
+      const goalBreaks = state.user.dailyBreaksGoal;
+      const doneCount = state.completedToday.length;
+      const breakPct = Math.min(100, Math.round((doneCount / goalBreaks) * 100));
+      document.getElementById('dash-breaks-goal-text').textContent = `${doneCount} / ${goalBreaks} breaks completed`;
+      document.getElementById('dash-breaks-goal-bar').style.width = `${breakPct}%`;
 
-      // Total screen time starts at 130m (2h 10m) baseline + any added simulation minutes
       const baseDelta = state.apps.reduce((acc, a) => acc + a.usedMins, 0) - 165;
       const totalUsed = Math.max(0, 130 + baseDelta);
       const goal = state.user.dailyAllowanceMins;
@@ -1436,18 +2218,15 @@
       document.getElementById('dash-breaks-today-count').textContent = `${state.completedToday.length} Completed`;
 
       const arc = document.getElementById('dash-ring-arc');
-      const offset = 251.2 - (pct / 100) * 251.2;
-      arc.style.strokeDashoffset = offset;
+      arc.style.strokeDashoffset = 251.2 - (pct / 100) * 251.2;
       arc.style.stroke = pct >= 90 ? '#E5487B' : '#6B4CE6';
 
-      // Monitored Apps Grouped by Category
       const categories = ['Social Media', 'Video Entertainment', 'Mobile Games'];
-      const groupsContainer = document.getElementById('dash-monitored-groups');
-      groupsContainer.innerHTML = categories.map(cat => {
+      document.getElementById('dash-monitored-groups').innerHTML = categories.map(cat => {
         const catApps = state.apps.filter(a => a.category === cat);
         if (catApps.length === 0) return '';
         return `
-          <div class="rounded-[24px] bg-white p-3.5 shadow-2xs border border-purple-50 space-y-2.5">
+          <div class="rounded-[24px] bg-white p-3.5 shadow-sm border border-purple-50 space-y-2.5">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-textMuted">${cat}</div>
             ${catApps.map(app => {
               const ratio = app.usedMins / app.limitMins;
@@ -1493,10 +2272,8 @@
         `;
       }).join('');
 
-      // Completed Offline Challenges (Today)
-      const completedContainer = document.getElementById('dash-completed-today-list');
-      completedContainer.innerHTML = state.completedToday.map(item => `
-        <div class="rounded-[22px] bg-white p-3.5 shadow-2xs border border-purple-50 flex items-center justify-between">
+      document.getElementById('dash-completed-today-list').innerHTML = state.completedToday.map(item => `
+        <div class="rounded-[22px] bg-white p-3.5 shadow-sm border border-purple-50 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl ${item.bg} flex items-center justify-center text-lg">${item.icon}</div>
             <div>
@@ -1504,7 +2281,7 @@
               <p class="text-[11px] font-semibold text-textMuted">${item.duration} min • ${item.time}</p>
             </div>
           </div>
-          <span class="px-2.5 py-1 rounded-full bg-mintPastel text-mintAccent text-[11px] font-extrabold">+${item.xp} XP</span>
+          <span class="px-2.5 py-1 rounded-full bg-mintPastel text-mintAccent text-[11px] font-extrabold">✓ ${item.duration} min</span>
         </div>
       `).join('');
     }
@@ -1521,11 +2298,8 @@
 
       if (newRatio >= 1) {
         pushNotification(`${app.name} Limit Reached!`, `You reached your ${app.limitMins}m daily limit. Take an offline break to unlock 15m.`, '🔒');
-        if (app.active) {
-          openBreakOverlay(app.name);
-        } else {
-          triggerToast(`${app.name} reached its daily limit!`, '🔒');
-        }
+        if (app.active) openBreakOverlay(app.name);
+        else triggerToast(`${app.name} reached its daily limit!`, '🔒');
       } else if (newRatio >= 0.8 && prevRatio < 0.8) {
         const left = app.limitMins - app.usedMins;
         pushNotification(`${app.name} Approaching Limit`, `Only ${left}m left on ${app.name} today.`, '⚠️');
@@ -1548,9 +2322,7 @@
     }
 
     function renderAppsTab() {
-      const list = state.appsCatFilter === 'All'
-        ? state.apps
-        : state.apps.filter(a => a.category === state.appsCatFilter);
+      const list = state.appsCatFilter === 'All' ? state.apps : state.apps.filter(a => a.category === state.appsCatFilter);
 
       document.getElementById('apps-detailed-list').innerHTML = list.map(app => {
         const ratio = app.usedMins / app.limitMins;
@@ -1559,7 +2331,7 @@
         const barColor = ratio >= 1 ? 'bg-pinkAccent' : ratio >= 0.8 ? 'bg-yellowAccent' : 'bg-mintAccent';
 
         return `
-          <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50 space-y-3">
+          <div class="rounded-[24px] bg-white p-4 shadow-sm border border-purple-50 space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl ${app.pillBg} flex items-center justify-center text-xl">${app.icon}</div>
@@ -1568,10 +2340,9 @@
                   <p class="text-[11px] font-semibold text-textMuted">${app.category}</p>
                 </div>
               </div>
-              <!-- Active Restriction Toggle Switch -->
               <label class="inline-flex items-center cursor-pointer">
                 <input type="checkbox" ${app.active ? 'checked' : ''} onchange="toggleAppRestriction('${app.id}')" class="sr-only peer">
-                <div class="w-10 h-5.5 bg-gray-200 rounded-full peer peer-checked:bg-primary relative transition after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4.5"></div>
+                <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-primary relative transition after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
               </label>
             </div>
 
@@ -1636,13 +2407,8 @@
 
       state.apps.push({
         id: 'app_' + Date.now(),
-        name,
-        category: cat,
-        icon: iconMap[cat] || '📱',
-        pillBg: bgMap[cat] || 'bg-softLavender',
-        usedMins: 0,
-        limitMins: limit,
-        active: true
+        name, category: cat, icon: iconMap[cat] || '📱', pillBg: bgMap[cat] || 'bg-softLavender',
+        usedMins: 0, limitMins: limit, active: true
       });
 
       document.getElementById('new-restricted-name').value = '';
@@ -1663,9 +2429,7 @@
       document.querySelectorAll('.chal-sub-pill').forEach(p => {
         p.className = 'chal-sub-pill py-2 rounded-full text-[11px] font-extrabold text-textMuted transition';
       });
-      if (btn) {
-        btn.className = 'chal-sub-pill py-2 rounded-full text-[11px] font-extrabold bg-primary text-white transition';
-      }
+      if (btn) btn.className = 'chal-sub-pill py-2 rounded-full text-[11px] font-extrabold bg-primary text-white transition';
     }
 
     function openMoodCheckInFromHome() {
@@ -1688,18 +2452,27 @@
         ? state.offlineChallenges
         : state.offlineChallenges.filter(c => c.duration === state.chalDurFilter);
 
-      document.getElementById('offline-challenges-cards').innerHTML = filtered.map((ch) => `
-        <div class="rounded-[24px] bg-white p-4 shadow-2xs border border-purple-50 space-y-2.5">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl ${ch.bg} flex items-center justify-center text-xl shrink-0">${ch.icon}</div>
-              <div>
-                <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
-                  <span class="px-2 py-0.5 rounded-full ${ch.bg} ${ch.accent} text-[10px] font-extrabold">${ch.duration} min • +${ch.xp} XP</span>
-                  <span class="text-[10px] font-bold text-textMuted">${ch.tag}</span>
-                </div>
-                <h4 class="text-sm font-black text-textPrimary">${ch.title}</h4>
+      document.getElementById('offline-challenges-cards').innerHTML = filtered.map(ch => `
+        <div class="rounded-[24px] bg-white p-3.5 shadow-sm border border-purple-50 space-y-2.5">
+          <!-- Animated Mini-Player Banner -->
+          <div onclick="openDemoModal('${ch.id}')" class="relative w-full h-[148px] rounded-[18px] overflow-hidden ${ch.bg} cursor-pointer border border-purple-100/60 group">
+            ${getChallengeDemoSVG(ch.id, 0)}
+            <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-white/90 text-textPrimary text-[10px] font-extrabold shadow-sm">
+              3-Step Visual Guide
+            </span>
+            <button type="button" class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-textPrimary/80 group-hover:bg-primary text-white text-[10px] font-extrabold shadow-sm transition">
+              ▶ Watch Full Demo
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-0.5">
+            <div class="w-9 h-9 rounded-xl ${ch.bg} flex items-center justify-center text-lg shrink-0">${ch.icon}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full ${ch.bg} ${ch.accent} text-[10px] font-extrabold">${ch.duration} min</span>
+                <span class="text-[10px] font-bold text-textMuted">${ch.tag}</span>
               </div>
+              <h4 class="text-sm font-black text-textPrimary leading-tight">${ch.title}</h4>
             </div>
           </div>
 
@@ -1707,13 +2480,17 @@
             ${ch.steps.map(s => `<li>${s}</li>`).join('')}
           </ul>
 
-          <button onclick="startSpecificChallengeInOverlay('${ch.id}')" class="w-full py-2.5 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-xs transition active:scale-[0.98]">
-            Start Challenge
-          </button>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button onclick="openDemoModal('${ch.id}')" class="py-2.5 rounded-full bg-softLavender hover:brightness-95 text-primary text-xs font-extrabold transition">
+              ▶ Watch Demo
+            </button>
+            <button onclick="startSpecificChallengeInOverlay('${ch.id}')" class="py-2.5 rounded-full bg-primary hover:bg-primaryDark text-white text-xs font-extrabold shadow-sm transition active:scale-[0.98]">
+              Start Challenge
+            </button>
+          </div>
         </div>
       `).join('');
 
-      // 3x3 Pastel Mood Grid
       document.getElementById('mood-3x3-grid').innerHTML = state.moods.map(m => `
         <button onclick="selectMoodTile('${m.name}')" data-mood="${m.name}" class="mood-tile p-3 rounded-[20px] ${m.bg} flex flex-col items-center justify-center gap-1 border-2 border-transparent hover:scale-[1.03] transition active:scale-95">
           <span class="text-2xl">${m.emoji}</span>
@@ -1721,17 +2498,15 @@
         </button>
       `).join('');
 
-      // History Tab Stats & December 2026 Calendar
       document.getElementById('hist-stat-completed').textContent = state.user.totalBreaksCompleted;
       document.getElementById('hist-stat-mins').textContent = `${state.user.totalBreakMinutes}m`;
       document.getElementById('hist-stat-streak').textContent = `${state.user.streak} Days`;
 
-      // Dec 1, 2026 is Tuesday -> 1 leading spacer cell
       let calHtml = `<span></span>`;
       for (let d = 1; d <= 31; d++) {
         const isActive = state.streakDaysDec2026.includes(d);
         calHtml += `
-          <div class="w-7 h-7 mx-auto rounded-full flex items-center justify-center ${isActive ? 'bg-primary text-white shadow-2xs' : 'text-textPrimary'}">
+          <div class="w-7 h-7 mx-auto rounded-full flex items-center justify-center ${isActive ? 'bg-primary text-white shadow-sm' : 'text-textPrimary'}">
             ${d}
           </div>
         `;
@@ -1739,7 +2514,7 @@
       document.getElementById('dec-2026-calendar').innerHTML = calHtml;
 
       document.getElementById('history-chronological-list').innerHTML = state.historyLogs.map(log => `
-        <div class="rounded-[22px] bg-white p-3.5 shadow-2xs border border-purple-50 flex items-center justify-between">
+        <div class="rounded-[22px] bg-white p-3.5 shadow-sm border border-purple-50 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl ${log.bg} flex items-center justify-center text-lg">${log.icon}</div>
             <div>
@@ -1747,7 +2522,7 @@
               <p class="text-[10px] font-semibold text-textMuted">${log.category} • ${log.duration} • ${log.date}</p>
             </div>
           </div>
-          <span class="px-2.5 py-1 rounded-full bg-mintPastel text-mintAccent text-[10px] font-extrabold">+${log.xp} XP</span>
+          <span class="px-2.5 py-1 rounded-full bg-mintPastel text-mintAccent text-[10px] font-extrabold">✓ Done</span>
         </div>
       `).join('');
     }
@@ -1761,28 +2536,35 @@
         t.classList.toggle('border-transparent', t.dataset.mood !== moodName);
       });
 
+      const ch = state.offlineChallenges.find(c => c.id === mood.challengeId) || state.offlineChallenges[0];
       const recCard = document.getElementById('mood-rec-card');
       document.getElementById('mood-rec-emoji').textContent = mood.emoji;
       document.getElementById('mood-rec-message').textContent = `Logged "${mood.name}": ${mood.text}`;
-      document.getElementById('mood-rec-start-btn').onclick = () => startSpecificChallengeInOverlay(mood.challengeId);
+
+      const preview = document.getElementById('mood-rec-preview');
+      preview.className = `w-full h-28 rounded-[18px] overflow-hidden border border-white/80 shadow-sm cursor-pointer ${ch.bg}`;
+      preview.innerHTML = getChallengeDemoSVG(ch.id, 0);
+      preview.onclick = () => openDemoModal(ch.id);
+
+      document.getElementById('mood-rec-demo-btn').onclick = () => openDemoModal(ch.id);
+      document.getElementById('mood-rec-start-btn').onclick = () => startSpecificChallengeInOverlay(ch.id);
       recCard.classList.remove('hidden');
 
       triggerToast(`Mood logged: ${mood.name} ${mood.emoji}`, mood.emoji);
     }
 
     // =========================================================
-    // 6. PROFILE TAB & EDIT PROFILE MODAL
+    // 6. PROFILE TAB & EDIT PROFILE MODAL (NO XP/LEVEL)
     // =========================================================
     function renderProfileTab() {
       document.getElementById('prof-avatar-emoji').textContent = state.user.avatar;
       document.getElementById('prof-full-name').textContent = state.user.fullName;
       document.getElementById('prof-age-badge').textContent = `Age Group: ${state.user.ageGroup}`;
       document.getElementById('prof-goal-badge').textContent = `🎯 ${state.user.wellnessGoal}`;
-      document.getElementById('prof-level-label').textContent = `Level ${state.user.level} • Campus Mover`;
 
-      const xpInLevel = state.user.xp % 500;
-      document.getElementById('prof-xp-label').textContent = `${xpInLevel} / 500 XP`;
-      document.getElementById('prof-xp-bar').style.width = `${Math.min(100, Math.round((xpInLevel / 500) * 100))}%`;
+      document.getElementById('prof-stat-breaks').textContent = state.user.totalBreaksCompleted;
+      document.getElementById('prof-stat-mins').textContent = `${state.user.totalBreakMinutes}m`;
+      document.getElementById('prof-stat-streak').textContent = `${state.user.streak} Days`;
 
       document.getElementById('prof-goal-display').textContent = formatDuration(state.user.dailyAllowanceMins);
       document.getElementById('prof-goal-slider').value = state.user.dailyAllowanceMins;
@@ -1811,17 +2593,13 @@
     function openEditProfileSheet() {
       editingAvatar = state.user.avatar;
       editingAgeGroup = state.user.ageGroup;
-
       document.getElementById('edit-prof-name').value = state.user.fullName;
       document.getElementById('edit-prof-email').value = state.user.email;
       document.getElementById('edit-prof-goal').value = state.user.wellnessGoal;
-
       document.getElementById('edit-prof-name-error').classList.add('hidden');
       document.getElementById('edit-prof-email-error').classList.add('hidden');
-
       updateEditAvatarHighlights();
       updateEditAgeHighlights();
-
       document.getElementById('edit-profile-sheet-backdrop').classList.remove('hidden');
     }
 
@@ -1838,12 +2616,12 @@
       document.querySelectorAll('.edit-avatar-btn').forEach(btn => {
         const isSelected = btn.dataset.avatar === editingAvatar;
         btn.className = isSelected
-          ? 'edit-avatar-btn w-12 h-12 rounded-full bg-softLavender border-2 border-primary flex items-center justify-center text-2xl transition active:scale-95 shadow-2xs'
+          ? 'edit-avatar-btn w-12 h-12 rounded-full bg-softLavender border-2 border-primary flex items-center justify-center text-2xl transition active:scale-95 shadow-sm'
           : 'edit-avatar-btn w-12 h-12 rounded-full bg-canvas border-2 border-transparent flex items-center justify-center text-2xl transition active:scale-95';
       });
     }
 
-    function selectEditAgePill(age, btn) {
+    function selectEditAgePill(age) {
       editingAgeGroup = age;
       updateEditAgeHighlights();
     }
@@ -1859,39 +2637,20 @@
 
     function saveProfileChanges(e) {
       e.preventDefault();
-      const nameInput = document.getElementById('edit-prof-name');
-      const emailInput = document.getElementById('edit-prof-email');
-      const goalInput = document.getElementById('edit-prof-goal');
-      const nameError = document.getElementById('edit-prof-name-error');
-      const emailError = document.getElementById('edit-prof-email-error');
-
-      const fullName = nameInput.value.trim();
-      const email = emailInput.value.trim();
+      const fullName = document.getElementById('edit-prof-name').value.trim();
+      const email = document.getElementById('edit-prof-email').value.trim();
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-      let hasError = false;
-      if (!fullName) {
-        nameError.classList.remove('hidden');
-        hasError = true;
-      } else {
-        nameError.classList.add('hidden');
-      }
-
-      if (!emailValid) {
-        emailError.classList.remove('hidden');
-        hasError = true;
-      } else {
-        emailError.classList.add('hidden');
-      }
-
-      if (hasError) return;
+      document.getElementById('edit-prof-name-error').classList.toggle('hidden', Boolean(fullName));
+      document.getElementById('edit-prof-email-error').classList.toggle('hidden', emailValid);
+      if (!fullName || !emailValid) return;
 
       state.user.fullName = fullName;
       state.user.firstName = fullName.split(/\s+/)[0];
       state.user.email = email;
       state.user.avatar = editingAvatar;
       state.user.ageGroup = editingAgeGroup;
-      state.user.wellnessGoal = goalInput.value;
+      state.user.wellnessGoal = document.getElementById('edit-prof-goal').value;
 
       closeEditProfileSheet();
       renderAll();
@@ -1933,9 +2692,9 @@
 
       state.overlay.blockedAppName = appName;
       document.getElementById('overlay-blocked-headline').textContent = headline;
-
       setOverlayChallengeIndex(state.overlay.challengeIndex);
       document.getElementById('break-restriction-overlay').classList.remove('hidden');
+      startOverlayDemoAutoCycle();
     }
 
     function startSpecificChallengeInOverlay(challengeId) {
@@ -1944,6 +2703,7 @@
       document.getElementById('overlay-blocked-headline').textContent = 'Active Physical Break Session';
       setOverlayChallengeIndex(idx >= 0 ? idx : 0);
       document.getElementById('break-restriction-overlay').classList.remove('hidden');
+      startOverlayDemoAutoCycle();
       toggleOverlayCountdown();
     }
 
@@ -1951,17 +2711,63 @@
       clearInterval(state.overlay.intervalId);
       state.overlay.running = false;
       state.overlay.challengeIndex = idx % state.offlineChallenges.length;
-      const ch = state.offlineChallenges[state.overlay.challengeIndex];
+      state.overlay.demoStep = 0;
+      state.overlay.demoPlaying = true;
 
+      const ch = state.offlineChallenges[state.overlay.challengeIndex];
       state.overlay.totalSeconds = ch.duration * 60;
       state.overlay.remainingSeconds = ch.duration * 60;
 
-      document.getElementById('overlay-chal-meta').textContent = `${ch.duration} min • +${ch.xp} XP`;
+      const card = document.getElementById('overlay-challenge-card');
+      card.className = `rounded-[24px] ${ch.bg} p-3.5 mb-3 space-y-2`;
+
+      document.getElementById('overlay-chal-meta').textContent = `${ch.duration} min • ${ch.tag}`;
       document.getElementById('overlay-chal-title').textContent = ch.title;
-      document.getElementById('overlay-chal-desc').textContent = ch.desc;
       document.getElementById('overlay-start-pause-btn').textContent = '▶ Start Break Timer';
       document.getElementById('overlay-timer-state').textContent = 'Ready';
+      document.getElementById('ov-play-btn').textContent = '⏸';
+
+      renderOverlayDemoFrame();
       updateOverlayTimerVisuals();
+    }
+
+    function renderOverlayDemoFrame() {
+      const ch = state.offlineChallenges[state.overlay.challengeIndex];
+      const s = state.overlay.demoStep;
+      const stage = document.getElementById('overlay-demo-stage');
+      stage.className = `w-full h-[146px] flex items-center justify-center ${state.overlay.demoPlaying ? '' : 'demo-paused'}`;
+      stage.innerHTML = getChallengeDemoSVG(ch.id, s);
+
+      document.getElementById('overlay-chal-cue').textContent = `Step ${s + 1}: ${ch.formTips[s]}`;
+
+      [0, 1, 2].forEach(i => {
+        const b = document.getElementById(`ov-step-${i}`);
+        if (b) {
+          b.className = i === s
+            ? 'w-6 h-6 rounded-full text-[10px] font-extrabold bg-primary text-white shadow-sm'
+            : 'w-6 h-6 rounded-full text-[10px] font-extrabold bg-white/90 text-textMuted shadow-sm';
+        }
+      });
+    }
+
+    function startOverlayDemoAutoCycle() {
+      clearInterval(state.overlay.demoTimerId);
+      state.overlay.demoTimerId = setInterval(() => {
+        if (!state.overlay.demoPlaying) return;
+        state.overlay.demoStep = (state.overlay.demoStep + 1) % 3;
+        renderOverlayDemoFrame();
+      }, 3800);
+    }
+
+    function jumpOverlayDemoStep(idx) {
+      state.overlay.demoStep = idx;
+      renderOverlayDemoFrame();
+    }
+
+    function toggleOverlayDemoPlay() {
+      state.overlay.demoPlaying = !state.overlay.demoPlaying;
+      document.getElementById('ov-play-btn').textContent = state.overlay.demoPlaying ? '⏸' : '▶';
+      document.getElementById('overlay-demo-stage').classList.toggle('demo-paused', !state.overlay.demoPlaying);
     }
 
     function shuffleOverlayChallenge() {
@@ -1984,9 +2790,7 @@
         state.overlay.intervalId = setInterval(() => {
           state.overlay.remainingSeconds--;
           updateOverlayTimerVisuals();
-          if (state.overlay.remainingSeconds <= 0) {
-            completeOverlayBreakNow();
-          }
+          if (state.overlay.remainingSeconds <= 0) completeOverlayBreakNow();
         }, 1000);
       }
     }
@@ -1996,25 +2800,19 @@
       const m = Math.floor(remainingSeconds / 60);
       const s = remainingSeconds % 60;
       document.getElementById('overlay-timer-clock').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-
-      const progress = remainingSeconds / totalSeconds;
-      const offset = 326.7 * (1 - progress);
-      document.getElementById('overlay-timer-ring').style.strokeDashoffset = offset;
+      document.getElementById('overlay-timer-ring').style.strokeDashoffset = 326.7 * (1 - remainingSeconds / totalSeconds);
     }
 
     function completeOverlayBreakNow() {
       clearInterval(state.overlay.intervalId);
+      clearInterval(state.overlay.demoTimerId);
       state.overlay.running = false;
 
       const ch = state.offlineChallenges[state.overlay.challengeIndex];
-      state.user.xp += ch.xp;
-      state.user.level = Math.floor(state.user.xp / 500) + 4;
       state.user.totalBreaksCompleted += 1;
       state.user.totalBreakMinutes += ch.duration;
 
-      if (state.completedToday.length === 2) {
-        state.user.streak = 7;
-      }
+      if (state.completedToday.length === 2) state.user.streak = 7;
 
       const nowStr = 'Just now';
       state.completedToday.unshift({
@@ -2022,7 +2820,6 @@
         title: ch.title,
         duration: ch.duration,
         time: nowStr,
-        xp: ch.xp,
         icon: ch.icon,
         bg: ch.bg
       });
@@ -2033,28 +2830,22 @@
         category: ch.tag,
         duration: `${ch.duration} min`,
         date: `Dec 11, 2026 • ${nowStr}`,
-        xp: ch.xp,
         icon: ch.icon,
         bg: ch.bg
       });
 
-      // Unlock a 15-minute mindful grace allowance on restricted apps at/above limit
       state.apps.forEach(a => {
-        if (a.usedMins >= a.limitMins) {
-          a.limitMins += 15;
-        }
+        if (a.usedMins >= a.limitMins) a.limitMins += 15;
       });
 
       closeBreakOverlay();
       renderAll();
-      triggerToast(`🎉 +${ch.xp} XP earned! 15m mindful allowance unlocked.`, '🎉');
+      triggerToast('🎉 Break complete! 15m mindful allowance unlocked.', '🎉');
     }
 
     function grantMindfulFiveMinutes() {
       const appObj = state.apps.find(a => a.name === state.overlay.blockedAppName);
-      if (appObj && appObj.usedMins >= appObj.limitMins) {
-        appObj.limitMins += 5;
-      }
+      if (appObj && appObj.usedMins >= appObj.limitMins) appObj.limitMins += 5;
       closeBreakOverlay();
       renderAll();
       triggerToast('Mindful Check: +5m temporary allowance granted.', '⏳');
@@ -2062,6 +2853,7 @@
 
     function closeBreakOverlay() {
       clearInterval(state.overlay.intervalId);
+      clearInterval(state.overlay.demoTimerId);
       state.overlay.running = false;
       document.getElementById('break-restriction-overlay').classList.add('hidden');
     }
@@ -2070,14 +2862,7 @@
     // NOTIFICATIONS & TOAST HELPERS
     // =========================================================
     function pushNotification(title, desc, icon) {
-      state.notifications.unshift({
-        id: 'n_' + Date.now(),
-        title,
-        desc,
-        time: 'Just now',
-        icon,
-        unread: true
-      });
+      state.notifications.unshift({ id: 'n_' + Date.now(), title, desc, time: 'Just now', icon, unread: true });
       updateNotifUnreadBadge();
     }
 
@@ -2093,7 +2878,7 @@
       updateNotifUnreadBadge();
 
       document.getElementById('notif-drawer-items').innerHTML = state.notifications.map(n => `
-        <div class="rounded-[20px] bg-white p-3.5 shadow-2xs border border-purple-50 flex items-start gap-3">
+        <div class="rounded-[20px] bg-white p-3.5 shadow-sm border border-purple-50 flex items-start gap-3">
           <span class="w-9 h-9 rounded-xl bg-softLavender flex items-center justify-center text-base shrink-0">${n.icon}</span>
           <div class="flex-1">
             <div class="flex items-center justify-between gap-2">
@@ -2128,6 +2913,7 @@
       renderChallengesTab();
       renderProfileTab();
       updateNotifUnreadBadge();
+      applyDemoSpeedCSS();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
